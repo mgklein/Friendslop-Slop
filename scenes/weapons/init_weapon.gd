@@ -47,7 +47,7 @@ func shoot_weapon():#Function to shoot the weapon
 	if !WEAPON_TYPE.shootable:
 		return
 	var dir = get_shoot_direction()
-	projectile_info.emit(global_position + (dir * 1.2), dir, WEAPON_TYPE.projectile_speed) #send signal back to playercontroller with information on the projectile
+	projectile_info.emit(global_position + (dir * 1.2), dir, WEAPON_TYPE.projectile_speed,WEAPON_TYPE.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
 		play_shoot_animation.rpc()
 

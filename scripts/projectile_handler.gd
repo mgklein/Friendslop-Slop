@@ -54,23 +54,24 @@ func catch_up_client():
 @rpc("authority","call_local")
 func catch_up_self(server_array : Array):
 	for i in server_array:
-		self.spawn_projectile(server_array[i][1],server_array[i][2],0)
+		self.spawn_projectile(server_array[i][1],server_array[i][2],0,projectile_dictionary)
 	pass
 
 @rpc("any_peer", "call_local") # This should likely only be called by the server. The clients should be able to tell the server they want to shoot and then the server shoots.
-func shoot_ball(pos, dir, force):
+func shoot_ball(pos, dir, force,proj_name):
 	if !is_multiplayer_authority(): #ensures that only the authority spawns the bullet which is then replicated across all peers with the mulitplayerspawner node
 		return
-	spawn_projectile(pos, dir, force)
+	spawn_projectile(pos, dir, force,proj_name)
 
-func spawn_projectile(pos, dir, force):
-	var new_bullet = bullet.instantiate()
+func spawn_projectile(pos, dir, force,proj_name):
+	var new_bullet = projectile_dictionary.get(proj_name).instantiate()
 	#new_bullet.source = multiplayer.get_remote_sender_id()
 	spawn_container.add_child(new_bullet, true)
 	new_bullet.global_position = pos
 	new_bullet.global_rotation = dir
 	new_bullet.get_child(3).body_entered.connect(on_projectile_collide.bind(new_bullet))
-	projectile_array.append([new_bullet.name,new_bullet.global_position,new_bullet.global_rotation])
+	if !projectile_array.has(new_bullet.name):
+		projectile_array.append([new_bullet.name,new_bullet.global_position,new_bullet.global_rotation, proj_name])
 
 func move_projectiles(delta):
 	for i in spawn_container.get_children():
