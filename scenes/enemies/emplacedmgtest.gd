@@ -39,8 +39,8 @@ func shoot_gun():# use this function to make enemies shoot gun. Likely pass the 
 func _on_shoot_timer_timeout():
 	shoot_gun()
 
-func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed): #From weapon child node, this is sent to the projectilehandler singleton
-	ProjectileHandler.shoot_ball.rpc_id(multiplayer.get_unique_id(), projectile_position,projectile_rotation, projectile_speed)
+func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed,proj_name): #From weapon child node, this is sent to the projectilehandler singleton
+	ProjectileHandler.shoot_ball.rpc_id(multiplayer.get_unique_id(), projectile_position,projectile_rotation, projectile_speed,proj_name)
 
 
 func _on_detectionarea_body_entered(body):
