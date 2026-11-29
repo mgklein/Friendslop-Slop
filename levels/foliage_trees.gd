@@ -16,6 +16,10 @@ extends MultiMeshInstance3D
 @export var area_size: Vector2 = Vector2(100.0, 100.0)
 @export var min_scale: float = 0.8
 @export var max_scale: float = 1.4
+@export_category("Collision Parameters")
+@export var cylinder_radius: float = 1.0
+@export var cylinder_height: float = 10.0
+@export var vertical_offset: float = 5.0
 
 @export var populate: bool = false:
 	set(value):
@@ -24,11 +28,31 @@ extends MultiMeshInstance3D
 				populate_multimesh()
 
 
-#func _ready() -> void:
-	#if not terrain_manager or not scatter_mesh:
-		#push_warning("Assign both terrain_manager and scatter_mesh.")
-		#return
-	#populate_multimesh()
+func _ready() -> void:
+	if not terrain_manager or not scatter_mesh:
+		push_warning("Assign both terrain_manager and scatter_mesh.")
+		return
+	if multimesh == null:
+		return
+
+	var body := StaticBody3D.new()
+	add_child(body)
+
+	# Create one shared cylinder shape for all instances
+	var shared_cylinder := CylinderShape3D.new()
+	shared_cylinder.radius = cylinder_radius
+	shared_cylinder.height = cylinder_height
+
+	# Offset to align the cylinder's center with the mesh
+	var offset_transform := Transform3D(Basis.IDENTITY, Vector3(0, vertical_offset, 0))
+
+	for i in range(multimesh.instance_count):
+		var col_shape := CollisionShape3D.new()
+		col_shape.shape = shared_cylinder
+		
+		# Multiply instance transform by offset so rotation and scale apply properly
+		col_shape.transform = multimesh.get_instance_transform(i) * offset_transform
+		body.add_child(col_shape)
 
 func populate_multimesh() -> void:
 	var mm := MultiMesh.new()
