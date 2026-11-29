@@ -40,6 +40,8 @@ one_shot = true
 autostart = true
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1588906506]
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=507506319]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

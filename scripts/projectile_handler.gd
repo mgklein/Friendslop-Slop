@@ -70,6 +70,7 @@ func spawn_projectile(pos, dir, force,proj_name):
 	new_bullet.global_position = pos
 	new_bullet.global_rotation = dir
 	new_bullet.get_child(3).body_entered.connect(on_projectile_collide.bind(new_bullet))
+	new_bullet.get_child(2).timeout.connect(on_projectile_timeout.bind(new_bullet))
 	if !projectile_array.has(new_bullet.name):
 		projectile_array.append([new_bullet.name,new_bullet.global_position,new_bullet.global_rotation, proj_name])
 
@@ -91,3 +92,7 @@ func on_projectile_collide(body,bullet): # Handles projectile collisions with bo
 		bullet.queue_free()
 	else:
 		bullet.queue_free()
+
+func on_projectile_timeout(bullet):
+	bullet.queue_free()
+	
