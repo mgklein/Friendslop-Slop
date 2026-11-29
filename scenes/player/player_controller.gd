@@ -187,5 +187,5 @@ func sync_train_moving():
 	TrainController.update_train_moving.emit()
 
 
-func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed): #From weapon child node, this is sent to the projectilehandler singleton
-	ProjectileHandler.shoot_ball.rpc_id(1,projectile_position,projectile_rotation, projectile_speed)
+func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed,weapon_name): #From weapon child node, this is sent to the projectilehandler singleton
+	ProjectileHandler.shoot_ball.rpc_id(1,projectile_position,projectile_rotation, projectile_speed,weapon_name)

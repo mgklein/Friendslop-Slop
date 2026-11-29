@@ -35,7 +35,8 @@ func load_weapon(): #function to initialize the weapon. Call this when switching
 	weapon_model.position = WEAPON_TYPE.position
 	weapon_model.rotation_degrees = WEAPON_TYPE.rotation
 	var num_childs = weapon_model.get_child_count()
-	animation_player = weapon_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+	if weapon_model.get_child(num_childs-1) is AnimationPlayer:
+		animation_player = weapon_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 
 
 @rpc("any_peer","call_local")
@@ -47,7 +48,7 @@ func shoot_weapon():#Function to shoot the weapon
 	if !WEAPON_TYPE.shootable:
 		return
 	var dir = get_shoot_direction()
-	projectile_info.emit(global_position + (dir * 1.2), dir, WEAPON_TYPE.projectile_speed) #send signal back to playercontroller with information on the projectile
+	projectile_info.emit(global_position + (dir * 1.2), dir, WEAPON_TYPE.projectile_speed,WEAPON_TYPE.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
 		play_shoot_animation.rpc()
 
