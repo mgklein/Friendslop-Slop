@@ -14,12 +14,12 @@ bottom_radius = 0.59472656
 height = 0.9857422
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_e5ifg"]
-properties/0/path = NodePath(".:position")
+properties/0/path = NodePath(".:rotation")
 properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath(".:rotation")
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:position")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_pitpm"]
 height = 0.2
