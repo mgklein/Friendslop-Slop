@@ -5252,10 +5252,10 @@ point_count = 1011
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lhcox"]
 properties/0/path = NodePath(".:progress")
 properties/0/spawn = true
-properties/0/replication_mode = 1
+properties/0/replication_mode = 2
 properties/1/path = NodePath("../GunCarProgress:progress")
 properties/1/spawn = true
-properties/1/replication_mode = 1
+properties/1/replication_mode = 2
 
 [sub_resource type="MultiMesh" id="MultiMesh_taclm"]
 transform_format = 1
@@ -19144,7 +19144,7 @@ generated_path = NodePath("../Track")
 unique_name_in_owner = true
 curve = SubResource("Curve3D_020el")
 
-[node name="trainengine-test" parent="Track" unique_id=1845770554 groups=["Train"] instance=ExtResource("3_mjysi")]
+[node name="trainengine-test" parent="Track" unique_id=1845770554 instance=ExtResource("3_mjysi")]
 transform = Transform3D(0.99994206, -1.9998397e-05, -0.0006829831, 2.1995542e-05, 0.9998273, 0.0029207105, 0.0006829982, -0.002920732, 0.9998272, -130.74228, 4.5015144, -76.39385)
 
 [node name="GunCar" parent="Track" unique_id=954259024 instance=ExtResource("8_taclm")]
@@ -19220,7 +19220,7 @@ unique_name_in_owner = true
 transform = Transform3D(0.99999994, 0, 0, 2.9802322e-08, 0.9999999, 0, 2.9802322e-08, 0, 0.9999999, 9.536743e-07, 0, -4.7683716e-07)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1027338863]
-_spawnable_scenes = PackedStringArray("uid://bho3wc4uv8v07", "uid://dlsk78b4aki17", "uid://ciwb2wf4qn2yy")
+_spawnable_scenes = PackedStringArray("uid://bho3wc4uv8v07", "uid://dlsk78b4aki17")
 spawn_path = NodePath("../SpawnContainer")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=969942321]

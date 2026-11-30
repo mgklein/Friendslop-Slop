@@ -53,6 +53,7 @@ func _ready() -> void:
 	if not is_multiplayer_authority():
 		set_process(false)
 		set_physics_process(false)
+		ProjectileHandler.catch_up_client.rpc_id(1)
 		return
 	# Now guaranteed to be multiplayer authority
 

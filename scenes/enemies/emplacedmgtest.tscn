@@ -16,7 +16,7 @@ shoot_timer = NodePath("Timer")
 WEAPON_TYPE = ExtResource("3_x85sf")
 
 [node name="Timer" type="Timer" parent="." unique_id=748721301]
-wait_time = 0.05
+wait_time = 0.5
 autostart = true
 
 [node name="detectionarea" type="Area3D" parent="." unique_id=1456639694]
