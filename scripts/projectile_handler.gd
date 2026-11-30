@@ -7,8 +7,9 @@ extends Node
 var game_controller: GameController
 var level: Node3D
 var spawn_container: Node3D
-var proj_speed: float = 40.0
-var projectile_array: Array
+var proj_speed: float = 5.0
+var projectile_array: Dictionary
+var projectile_counter: int
 
 var projectile_resource_paths: Array
 
@@ -22,7 +23,8 @@ func _ready():
 	load_projectile_resources()
 	if is_multiplayer_authority():
 		return
-	ProjectileHandler.catch_up_client.rpc_id(1)
+
+
 
 
 func _process(delta):
@@ -48,36 +50,49 @@ func load_projectile_resources(): # This loads all resources in the assets/weapo
 
 @rpc("any_peer","call_remote")
 func catch_up_client():
+	print("catching up client " + str(multiplayer.get_unique_id()))
+	if !is_multiplayer_authority():
+		return
 	var client = multiplayer.get_remote_sender_id()
 	ProjectileHandler.catch_up_self.rpc_id(client,projectile_array)
 
 @rpc("authority","call_local")
-func catch_up_self(server_array : Array):
+func catch_up_self(server_array : Dictionary):
 	for i in server_array:
-		self.spawn_projectile(server_array[i][1],server_array[i][2],0,projectile_dictionary)
-	pass
+		self.spawn_projectile(server_array[i][0],server_array[i][1],0,server_array[i][2],i)
+	print(server_array)
 
-@rpc("any_peer", "call_local") # This should likely only be called by the server. The clients should be able to tell the server they want to shoot and then the server shoots.
+@rpc("any_peer", "call_local","reliable") # This should likely only be called by the server. The clients should be able to tell the server they want to shoot and then the server shoots.
 func shoot_ball(pos, dir, force,proj_name):
 	if !is_multiplayer_authority(): #ensures that only the authority spawns the bullet which is then replicated across all peers with the mulitplayerspawner node
 		return
-	spawn_projectile(pos, dir, force,proj_name)
+	spawn_projectile.rpc(pos, dir, force,proj_name,get_new_proj_name(proj_name,multiplayer.get_remote_sender_id()))
+	
 
-func spawn_projectile(pos, dir, force,proj_name):
+
+func get_new_proj_name(name,client):
+	var last_proj_int = projectile_counter
+	var next_projectile_name = str(name) + str(client) + str(last_proj_int)
+	last_proj_int += 1
+	return next_projectile_name
+
+@rpc("authority","call_local","reliable")
+func spawn_projectile(pos, dir, force,proj_name,node_name):
 	var new_bullet = projectile_dictionary.get(proj_name).instantiate()
+	new_bullet.name = node_name
 	#new_bullet.source = multiplayer.get_remote_sender_id()
 	spawn_container.add_child(new_bullet, true)
 	new_bullet.global_position = pos
 	new_bullet.global_rotation = dir
-	new_bullet.get_child(3).body_entered.connect(on_projectile_collide.bind(new_bullet))
-	new_bullet.get_child(2).timeout.connect(on_projectile_timeout.bind(new_bullet))
+	new_bullet.get_child(2).body_entered.connect(on_projectile_collide.bind(new_bullet))
+	new_bullet.get_child(1).timeout.connect(on_projectile_timeout.bind(new_bullet))
 	if !projectile_array.has(new_bullet.name):
-		projectile_array.append([new_bullet.name,new_bullet.global_position,new_bullet.global_rotation, proj_name])
+		projectile_array.get_or_add(new_bullet.name,[new_bullet.global_position,new_bullet.global_rotation, proj_name])
 
 func move_projectiles(delta):
 	for i in spawn_container.get_children():
 		i.position += i.global_rotation * proj_speed * delta
-
+		projectile_array.set(i.name,[i.global_position,i.global_rotation, projectile_array.get(i.name)[2]])
 	# This will be used to move all projectiles in the scene. They likely will not be physics objects anymore. I don't think there's any need. This will replace the functions in shoot ball function
 	# This function will also be called in a for loop under the process function
 
@@ -87,12 +102,16 @@ func on_projectile_collide(body,bullet): # Handles projectile collisions with bo
 		return
 	elif body.is_in_group("Enemies") and is_multiplayer_authority():
 		body.take_damage.rpc(1,multiplayer.get_unique_id()) # Sends take damage call to all peers to sync
+		projectile_array.erase(bullet.name)
 		bullet.queue_free()
 	elif body.is_in_group("Train"):
+		projectile_array.erase(bullet.name)
 		bullet.queue_free()
 	else:
+		projectile_array.erase(bullet.name)
 		bullet.queue_free()
 
 func on_projectile_timeout(bullet):
+	projectile_array.erase(bullet.name)
 	bullet.queue_free()
 	
