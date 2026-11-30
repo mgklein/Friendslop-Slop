@@ -87,8 +87,6 @@ func _process(_delta: float) -> void:
 		var collision_shape_node = collider.shape_owner_get_owner(shape_owner_id)
 		var collider_parent = collision_shape_node.get_parent()
 		var parent_have_health = collider_parent.has_method("take_damage")
-		
-		print("collider is " + str(collision_shape_node) + " and the parent of the collider is " + str(collider_parent) + " and for the take damage func is " + str(parent_have_health))
 		if collision_shape_node.name == "Enginelever-cycolshape":
 			rpc("sync_train_moving")
 		elif collision_shape_node.name == "Directionlever-cycolshape":
