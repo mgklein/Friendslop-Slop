@@ -74,6 +74,6 @@ func add_dispersion():
 
 
 func _on_simple_enemy_shoot_weapon_main(target):
-	shoot_direction = (target.global_position - global_position).normalized() # Likely should be moved into the get_shoot_direction function
+	shoot_direction = (target.global_position + Vector3(0,1,0) - global_position).normalized() # Likely should be moved into the get_shoot_direction function
 	add_dispersion()
 	shoot_weapon()

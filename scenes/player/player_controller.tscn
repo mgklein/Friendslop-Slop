@@ -71,7 +71,7 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="PlayerController" type="CharacterBody3D" unique_id=739378603 node_paths=PackedStringArray("state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "standing_raycast")]
+[node name="PlayerController" type="CharacterBody3D" unique_id=739378603 node_paths=PackedStringArray("state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "standing_raycast", "health_comp")]
 collision_layer = 9
 collision_mask = 3
 script = ExtResource("1_5tt2p")
@@ -81,6 +81,7 @@ crouching_collision = NodePath("CrouchingCollision")
 crouch_check = NodePath("CrouchCheck")
 interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
 standing_raycast = NodePath("StandingRaycast")
+health_comp = NodePath("HealthComponent")
 
 [node name="StateChartDebugger" parent="." unique_id=1601106863 instance=ExtResource("2_oal2v")]
 anchors_preset = 0
@@ -361,6 +362,7 @@ script = ExtResource("17_ggkdx")
 script = ExtResource("18_wpncg")
 
 [connection signal="shoot_weapon" from="." to="CameraController/WeaponRotation/Weapon" method="_on_player_controller_shoot_weapon"]
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
 [connection signal="projectile_info" from="CameraController/WeaponRotation/Weapon" to="." method="_on_weapon_projectile_info"]
 [connection signal="state_physics_processing" from="StateChart/Root/Riding/Level" to="StateMachine/RidingState/LevelState" method="_on_level_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Riding/Train" to="StateMachine/RidingState/TrainState" method="_on_train_state_physics_processing"]

@@ -19239,3 +19239,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.287415, 1.4116474, -28.7
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=708495744]
 navigation_mesh = SubResource("NavigationMesh_pitpm")
+
+[node name="SimpleEnemy2" parent="." unique_id=1857790987 instance=ExtResource("11_yiphu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.25403, 2.287011, -26.630186)
