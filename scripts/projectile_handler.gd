@@ -105,6 +105,10 @@ func on_projectile_collide(body,bullet): # Handles projectile collisions with bo
 	elif body.is_in_group("Train"):
 		projectile_array.erase(bullet.name)
 		bullet.queue_free()
+	elif body.is_in_group("Players") and is_multiplayer_authority():
+		body.take_damage.rpc(10,multiplayer.get_unique_id()) # Sends take damage call to all peers to sync
+		projectile_array.erase(bullet.name)
+		bullet.queue_free()
 	else:
 		projectile_array.erase(bullet.name)
 		bullet.queue_free()

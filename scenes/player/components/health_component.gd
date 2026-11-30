@@ -42,7 +42,7 @@ func take_damage(amount: float, source: Node3D = null) -> void:
 
 func heal(amount: float):
 	if not is_alive:
-		return
+		is_alive = true
 	
 	var actual_heal = max(0.0, amount)
 	current_health = min(max_health, current_health + actual_heal)

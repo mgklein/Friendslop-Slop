@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var crouch_check: ShapeCast3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
+@export var health_comp: HealthComponent
 @export_category("Movement Settings")
 @export_group("Easing")
 @export var acceleration: float = 0.2
@@ -27,6 +28,7 @@ var _movement_velocity: Vector3 = Vector3.ZERO
 var sprint_modifier: float = 0.0
 var crouch_modifier: float = 0.0
 var speed: float = 0.0
+var state_downed : bool = false
 
 @onready var camera: Camera3D = %Camera3D
 @onready var camera_controller: Node3D = %CameraController
@@ -83,11 +85,16 @@ func _process(_delta: float) -> void:
 		var shape_index = interaction_raycast.get_collider_shape()
 		var shape_owner_id = collider.shape_find_owner(shape_index)
 		var collision_shape_node = collider.shape_owner_get_owner(shape_owner_id)
+		var collider_parent = collision_shape_node.get_parent()
+		var parent_have_health = collider_parent.has_method("take_damage")
+		
+		print("collider is " + str(collision_shape_node) + " and the parent of the collider is " + str(collider_parent) + " and for the take damage func is " + str(parent_have_health))
 		if collision_shape_node.name == "Enginelever-cycolshape":
 			rpc("sync_train_moving")
 		elif collision_shape_node.name == "Directionlever-cycolshape":
 			rpc("sync_train_direction")
-	
+		elif collider_parent.is_in_group("Players"):
+			collider_parent.revived.rpc()
 	
 	#if Input.is_action_just_pressed("train_forward"):
 		#rpc("sync_train_direction", 1, 1)
@@ -103,6 +110,8 @@ func _physics_process(delta: float) -> void:
 	#rotate_y(delta)
 	#print(rotation.y)
 	# Add the gravity.
+	if immobile:
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -163,7 +172,9 @@ func jump() -> void:
 func shoot():
 	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
 
-
+@rpc("any_peer","call_local") # Can receive damage call from only server projectile handler
+func take_damage(damage, source):
+	health_comp.take_damage(damage)
 
 @rpc("any_peer", "call_local")
 func register_hit(is_dead = false):#commenting this function out. Currently just returning
@@ -187,6 +198,17 @@ func sync_train_direction():
 func sync_train_moving():
 	TrainController.update_train_moving.emit()
 
+@rpc("any_peer", "call_local", "reliable")
+func revived():
+	if immobile:
+		health_comp.heal(10)
+		immobile = false
+		print(str(multiplayer.get_unique_id()) + " is no longer immobile")
 
 func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed,weapon_name): #From weapon child node, this is sent to the projectilehandler singleton
 	ProjectileHandler.shoot_ball.rpc_id(1,projectile_position,projectile_rotation, projectile_speed,weapon_name)
+
+
+func _on_health_component_died():
+	immobile = true
+	print(str(multiplayer.get_unique_id()) + " is immobile")
