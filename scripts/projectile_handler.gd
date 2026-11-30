@@ -7,7 +7,7 @@ extends Node
 var game_controller: GameController
 var level: Node3D
 var spawn_container: Node3D
-var proj_speed: float = 5.0
+var proj_speed: float = 40.0
 var projectile_array: Dictionary
 var projectile_counter: int
 
@@ -23,8 +23,6 @@ func _ready():
 	load_projectile_resources()
 	if is_multiplayer_authority():
 		return
-
-
 
 
 func _process(delta):
