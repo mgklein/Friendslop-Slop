@@ -11,6 +11,7 @@ extends CharacterBody3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
 @export var health_comp: HealthComponent
+@export var item_controller: ItemController
 @export_category("Movement Settings")
 @export_group("Easing")
 @export var acceleration: float = 0.2

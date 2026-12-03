@@ -1,10 +1,11 @@
 @tool
+class_name ItemController
 extends Node3D
 #Handles all weapon interaction for the individual player or parent
 
-@export var WEAPON_TYPE : Weapons
 
-@onready var weapon_mesh: PackedScene
+
+@onready var item_mesh: PackedScene
 
 @export var camera : Camera3D
 @export var projectileraycast: RayCast3D
@@ -16,11 +17,12 @@ extends Node3D
 var shoot_direction : Vector3
 var animation_player: AnimationPlayer
 
+var item_type : Holdable
+
 signal projectile_info
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	load_weapon()
 	if player_node == null:
 		return
 	if player_node.is_in_group("Players"):
@@ -28,15 +30,15 @@ func _ready():
 		camera = %Camera3D
 
 
-func load_weapon(): #function to initialize the weapon. Call this when switching or starting
-	weapon_mesh = WEAPON_TYPE.mesh
-	var weapon_model = weapon_mesh.instantiate()
-	add_child(weapon_model,true)
-	weapon_model.position = WEAPON_TYPE.position
-	weapon_model.rotation_degrees = WEAPON_TYPE.rotation
-	var num_childs = weapon_model.get_child_count()
-	if weapon_model.get_child(num_childs-1) is AnimationPlayer:
-		animation_player = weapon_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+func load_item(): #function to initialize the weapon. Call this when switching or starting
+	item_mesh = item_type.mesh
+	var item_model = item_mesh.instantiate()
+	add_child(item_model,true)
+	item_model.position = item_type.position
+	item_model.rotation_degrees = item_type.rotation
+	var num_childs = item_model.get_child_count()
+	if item_model.get_child(num_childs-1) is AnimationPlayer:
+		animation_player = item_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 
 
 @rpc("any_peer","call_local")
@@ -45,10 +47,12 @@ func play_shoot_animation():
 
 @rpc("any_peer", "call_local")
 func shoot_weapon():#Function to shoot the weapon
-	if !WEAPON_TYPE.shootable:
+	if item_type is not Weapon:
+		return
+	if !item_type.shootable:
 		return
 	var dir = get_shoot_direction()
-	projectile_info.emit(global_position + (dir * 1.2), dir, WEAPON_TYPE.projectile_speed,WEAPON_TYPE.name) #send signal back to playercontroller with information on the projectile
+	projectile_info.emit(global_position + (dir * 1.2), dir, item_type.projectile_speed,item_type.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
 		play_shoot_animation.rpc()
 
