@@ -17,7 +17,10 @@ extends Node3D
 var shoot_direction : Vector3
 var animation_player: AnimationPlayer
 
-var item_type : Holdable
+var current_item: Holdable
+var item1: Holdable
+var item2: Holdable
+
 
 signal projectile_info
 
@@ -28,34 +31,53 @@ func _ready():
 	if player_node.is_in_group("Players"):
 		print("parent is player")
 		camera = %Camera3D
+	item1 = preload("uid://dbdq1fum4tksn") #AK resource
+	item2 = null
+	if not is_multiplayer_authority():
+		return
+	await get_tree().process_frame
+	if Global.game_controller.current_hud and Global.game_controller.current_hud is PlayerHUD:
+		Global.game_controller.current_hud.item_1_texture.texture = item1.icon
 
 
-func load_item(): #function to initialize the weapon. Call this when switching or starting
-	item_mesh = item_type.mesh
+@rpc("any_peer","call_local")
+func load_item(item: Holdable): #function to initialize the weapon. Call this when switching or starting
+	current_item = item
+	if not current_item:
+		return
+	item_mesh = current_item.mesh
 	var item_model = item_mesh.instantiate()
 	add_child(item_model,true)
-	item_model.position = item_type.position
-	item_model.rotation_degrees = item_type.rotation
+	item_model.position = current_item.position
+	item_model.rotation_degrees = current_item.rotation
 	var num_childs = item_model.get_child_count()
 	if item_model.get_child(num_childs-1) is AnimationPlayer:
 		animation_player = item_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 
 
 @rpc("any_peer","call_local")
+func unload_item():
+	for child in get_children():
+		child.queue_free()
+	current_item = null
+	animation_player = null
+
+
+@rpc("any_peer","call_local")
 func play_shoot_animation():
 	animation_player.play("shoot")
 
+
 @rpc("any_peer", "call_local")
 func shoot_weapon():#Function to shoot the weapon
-	if item_type is not Weapon:
+	if current_item is not Weapon:
 		return
-	if !item_type.shootable:
+	if !current_item.shootable:
 		return
 	var dir = get_shoot_direction()
-	projectile_info.emit(global_position + (dir * 1.2), dir, item_type.projectile_speed,item_type.name) #send signal back to playercontroller with information on the projectile
+	projectile_info.emit(global_position + (dir * 1.2), dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
 		play_shoot_animation.rpc()
-
 
 
 func get_shoot_direction(): #Function to determine correct direction to fire projectile. TO DO change this function to just take the raycast from the gun but this requires the gun moving with camera.

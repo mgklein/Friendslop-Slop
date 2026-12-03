@@ -5,6 +5,7 @@ extends Node
 @export var debug: bool = false
 @export_category("References")
 @export var player_controller: PlayerController
+@export var item_controller: ItemController
 
 
 func _process(_delta: float) -> void:

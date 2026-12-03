@@ -26,6 +26,9 @@
 [ext_resource type="Script" uid="uid://skbeyyrfygfu" path="res://scenes/player/components/states/airborne_state.gd" id="18_cv1cy"]
 [ext_resource type="Script" uid="uid://i2pweqjli68m" path="res://scenes/player/components/states/crouching_state.gd" id="18_wpncg"]
 [ext_resource type="PackedScene" uid="uid://dqj1qp7f6n06n" path="res://scenes/weapons/weapon.tscn" id="23_aoka8"]
+[ext_resource type="Script" uid="uid://b6nacy4ip4iid" path="res://scenes/player/no_item_state.gd" id="27_rm031"]
+[ext_resource type="Script" uid="uid://cmdm1rb8msq7h" path="res://scenes/player/item_1_state.gd" id="28_w8fo0"]
+[ext_resource type="Script" uid="uid://cmc8a4sm0hnau" path="res://scenes/player/item_2_state.gd" id="29_4e2q6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
 radius = 0.1
@@ -46,22 +49,19 @@ top_radius = 0.3
 bottom_radius = 0.1
 height = 1.0
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8afob"]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rm031"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
-properties/0/replication_mode = 2
-properties/1/path = NodePath("Nameplate:text")
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
-properties/1/replication_mode = 2
-properties/2/path = NodePath(".:rotation")
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Nameplate:text")
 properties/2/spawn = true
-properties/2/replication_mode = 2
-properties/3/path = NodePath("CameraController/WeaponRotation/Weapon:rotation")
+properties/2/replication_mode = 1
+properties/3/path = NodePath("CameraController/Head:rotation")
 properties/3/spawn = true
-properties/3/replication_mode = 2
-properties/4/path = NodePath("CameraController/Head:rotation")
-properties/4/spawn = true
-properties/4/replication_mode = 2
+properties/3/replication_mode = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhunq"]
 bg_color = Color(1, 1, 1, 1)
@@ -143,14 +143,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21956436, -0.032565594, 0)
 
 [node name="ItemController" parent="CameraController/ItemRotation" unique_id=207957914 node_paths=PackedStringArray("camera", "player_node") instance=ExtResource("23_aoka8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009830967, -0.109024286, -0.51231146)
-item_type = null
 camera = NodePath("../../Camera3D")
 player_node = NodePath("../../..")
 
 [node name="StandingRaycast" type="RayCast3D" parent="." unique_id=889945475]
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=896734342]
-replication_config = SubResource("SceneReplicationConfig_8afob")
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1335482926]
+replication_config = SubResource("SceneReplicationConfig_rm031")
 
 [node name="Nameplate" type="Label3D" parent="." unique_id=1814934441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3999093, 0)
@@ -322,7 +321,7 @@ delay_in_seconds = "0.0"
 
 [node name="Inventory" type="Node" parent="StateChart/Root" unique_id=222549201]
 script = ExtResource("9_3y0ka")
-initial_state = NodePath("Item1")
+initial_state = NodePath("NoItem")
 
 [node name="NoItem" type="Node" parent="StateChart/Root/Inventory" unique_id=1866150675]
 script = ExtResource("10_m6lbn")
@@ -333,28 +332,29 @@ script = ExtResource("10_m6lbn")
 [node name="Item2" type="Node" parent="StateChart/Root/Inventory" unique_id=1849613033]
 script = ExtResource("10_m6lbn")
 
-[node name="toNoItem" type="Node" parent="StateChart/Root/Inventory" unique_id=894737858]
+[node name="OnNoItem" type="Node" parent="StateChart/Root/Inventory" unique_id=894737858]
 script = ExtResource("11_rgtnl")
 to = NodePath("../NoItem")
-event = &"toNoItem"
+event = &"onNoItem"
 delay_in_seconds = "0.0"
 
-[node name="toItem1" type="Node" parent="StateChart/Root/Inventory" unique_id=39054480]
+[node name="OnItem1" type="Node" parent="StateChart/Root/Inventory" unique_id=39054480]
 script = ExtResource("11_rgtnl")
 to = NodePath("../Item1")
-event = &"toItem1"
+event = &"onItem1"
 delay_in_seconds = "0.0"
 
-[node name="toItem2" type="Node" parent="StateChart/Root/Inventory" unique_id=1289904004]
+[node name="OnItem2" type="Node" parent="StateChart/Root/Inventory" unique_id=1289904004]
 script = ExtResource("11_rgtnl")
 to = NodePath("../Item2")
-event = &"toItem2"
+event = &"onItem2"
 delay_in_seconds = "0.0"
 
-[node name="StateMachine" type="Node" parent="." unique_id=450224061 node_paths=PackedStringArray("player_controller")]
+[node name="StateMachine" type="Node" parent="." unique_id=450224061 node_paths=PackedStringArray("player_controller", "item_controller")]
 unique_name_in_owner = true
 script = ExtResource("12_ggkdx")
 player_controller = NodePath("..")
+item_controller = NodePath("../CameraController/ItemRotation/ItemController")
 
 [node name="RidingState" type="Node" parent="StateMachine" unique_id=1765839468]
 
@@ -395,10 +395,13 @@ script = ExtResource("18_wpncg")
 [node name="InventoryState" type="Node" parent="StateMachine" unique_id=919005331]
 
 [node name="NoItemState" type="Node" parent="StateMachine/InventoryState" unique_id=607388950]
+script = ExtResource("27_rm031")
 
 [node name="Item1State" type="Node" parent="StateMachine/InventoryState" unique_id=412844769]
+script = ExtResource("28_w8fo0")
 
 [node name="Item2State" type="Node" parent="StateMachine/InventoryState" unique_id=747519822]
+script = ExtResource("29_4e2q6")
 
 [connection signal="shoot_weapon" from="." to="CameraController/ItemRotation/ItemController" method="_on_player_controller_shoot_weapon"]
 [connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
@@ -417,3 +420,11 @@ script = ExtResource("18_wpncg")
 [connection signal="state_physics_processing" from="StateChart/Root/Posture/Standing" to="StateMachine/PostureState/StandingState" method="_on_standing_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostureState/CrouchingState" method="_on_crouching_state_entered"]
 [connection signal="state_physics_processing" from="StateChart/Root/Posture/Crouching" to="StateMachine/PostureState/CrouchingState" method="_on_crouching_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Inventory/NoItem" to="StateMachine/InventoryState/NoItemState" method="_on_no_item_state_entered"]
+[connection signal="state_processing" from="StateChart/Root/Inventory/NoItem" to="StateMachine/InventoryState/NoItemState" method="_on_no_item_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Inventory/Item1" to="StateMachine/InventoryState/Item1State" method="_on_item_1_state_entered"]
+[connection signal="state_exited" from="StateChart/Root/Inventory/Item1" to="StateMachine/InventoryState/Item1State" method="_on_item_1_state_exited"]
+[connection signal="state_processing" from="StateChart/Root/Inventory/Item1" to="StateMachine/InventoryState/Item1State" method="_on_item_1_state_processing"]
+[connection signal="state_entered" from="StateChart/Root/Inventory/Item2" to="StateMachine/InventoryState/Item2State" method="_on_item_2_state_entered"]
+[connection signal="state_exited" from="StateChart/Root/Inventory/Item2" to="StateMachine/InventoryState/Item2State" method="_on_item_2_state_exited"]
+[connection signal="state_processing" from="StateChart/Root/Inventory/Item2" to="StateMachine/InventoryState/Item2State" method="_on_item_2_state_processing"]

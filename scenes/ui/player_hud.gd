@@ -1,11 +1,17 @@
+class_name PlayerHUD
 extends Control
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
-	pass # Replace with function body.
+@onready var item_1_box: PanelContainer = %Item1Box
+@onready var item_1_texture: TextureRect = %Item1Texture
+@onready var item_2_box: PanelContainer = %Item2Box
+@onready var item_2_texture: TextureRect = %Item2Texture
+@onready var hit_marker: Label = %HitMarker
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
+var ACTIVE_BORDER := preload("uid://biq53sukhx62x")
+var INACTIVE_BORDER := preload("uid://bm0ybhaadnejs")
+
+
+func _ready() -> void:
+	hit_marker.hide()

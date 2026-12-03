@@ -94,15 +94,6 @@ func _process(_delta: float) -> void:
 			rpc("sync_train_direction")
 		elif collider_parent.is_in_group("Players"):
 			collider_parent.revived.rpc()
-	
-	#if Input.is_action_just_pressed("train_forward"):
-		#rpc("sync_train_direction", 1, 1)
-	#if Input.is_action_just_pressed("train_reverse"):
-		#rpc("sync_train_direction", -1, 1)
-	#if Input.is_action_just_released("train_forward"):
-		#rpc("sync_train_direction", 1, 0)
-	#if Input.is_action_just_released("train_reverse"):
-		#rpc("sync_train_direction", -1, 0)
 
 
 func _physics_process(delta: float) -> void:
