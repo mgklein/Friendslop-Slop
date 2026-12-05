@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://kwhmlfkni0u3" path="res://scenes/trains/guncar.tscn" id="8_hw4ih"]
 [ext_resource type="ArrayMesh" uid="uid://dp7k8v8phxp2o" path="res://assets/nature/fir_psx.glb" id="9_mv7g1"]
 [ext_resource type="Script" uid="uid://cdd8igd1536ik" path="res://levels/foliage_trees.gd" id="10_qhqvi"]
-[ext_resource type="PackedScene" uid="uid://bxbmht5bqunvx" path="res://scenes/enemies/simple_enemy.tscn" id="11_yiphu"]
+[ext_resource type="PackedScene" uid="uid://c0yoa2qxmqpnx" path="res://scenes/enemies/enemy_spawner.tscn" id="11_xba75"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1esiv"]
 
@@ -19234,11 +19234,8 @@ scatter_mesh = ExtResource("9_mv7g1")
 instance_count = 1000
 area_size = Vector2(500, 500)
 
-[node name="SimpleEnemy" parent="." unique_id=401680372 instance=ExtResource("11_yiphu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.287415, 1.4116474, -28.782475)
-
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=708495744]
 navigation_mesh = SubResource("NavigationMesh_pitpm")
 
-[node name="SimpleEnemy2" parent="." unique_id=1857790987 instance=ExtResource("11_yiphu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.25403, 2.287011, -26.630186)
+[node name="EnemySpawner" parent="." unique_id=529778468 instance=ExtResource("11_xba75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.58531, 2.0377293, -25.849495)

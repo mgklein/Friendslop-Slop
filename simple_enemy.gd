@@ -17,6 +17,8 @@ extends BaseEnemy
 @export var target_pos : Vector3
 var strafe_position : Vector3
 
+@export var multiplayer_sync_node: MultiplayerSynchronizer
+
 signal shoot_weapon_main
 
 func _ready() -> void:
@@ -96,7 +98,7 @@ func moving_to_target(delta):
 func take_damage(damage, source):
 	health_component.take_damage(damage)
 
-@rpc("authority","call_local") # Can receive damage call from any peer
+@rpc("authority","call_local") 
 func recalc_targets():
 	var player_list: Array = get_tree().get_nodes_in_group("Players")
 	var closest_target_dist: float = 9000
