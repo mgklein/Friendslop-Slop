@@ -15,6 +15,7 @@ extends Node3D
 @export var barrel_length : float = 0
 var shoot_direction : Vector3
 var animation_player: AnimationPlayer
+var audio_player: AudioStreamPlayer3D
 
 var current_item: Holdable
 var item1: Holdable
@@ -51,8 +52,10 @@ func load_item(item_key: int): #function to initialize the weapon. Call this whe
 	item_model.position = current_item.position
 	item_model.rotation_degrees = current_item.rotation
 	var num_childs = item_model.get_child_count()
-	if item_model.get_child(num_childs-1) is AnimationPlayer:
-		animation_player = item_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+	if item_model.get_child(num_childs-2) is AnimationPlayer:
+		animation_player = item_model.get_child(num_childs-2) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+	if item_model.get_child(num_childs-1) is AudioStreamPlayer3D:
+		audio_player = item_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 
 
 @rpc("any_peer","call_local")
@@ -61,11 +64,13 @@ func unload_item():
 		child.queue_free()
 	current_item = null
 	animation_player = null
+	audio_player = null
 
 
 @rpc("any_peer","call_local")
 func play_shoot_animation():
 	animation_player.play("shoot")
+	audio_player.play()
 
 
 #@rpc("any_peer", "call_local")
@@ -76,7 +81,7 @@ func shoot_weapon():#Function to shoot the weapon
 		return
 	var dir = get_shoot_direction()
 	projectile_info.emit(global_position + (dir * 1.2), dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
-	if animation_player != null:
+	if animation_player != null and audio_player != null:
 		play_shoot_animation.rpc()
 
 
