@@ -3,9 +3,16 @@
 [ext_resource type="Script" uid="uid://brx7os804q1y1" path="res://scenes/enemies/enemy_spawner.gd" id="1_nsgdp"]
 [ext_resource type="PackedScene" uid="uid://bxbmht5bqunvx" path="res://scenes/enemies/simple_enemy.tscn" id="2_lmrsb"]
 
-[node name="EnemySpawner" type="Node3D" unique_id=529778468]
+[sub_resource type="PrismMesh" id="PrismMesh_pitpm"]
+size = Vector3(1, 2, 1)
+
+[node name="EnemySpawner" type="Node3D" unique_id=529778468 node_paths=PackedStringArray("debug_mesh")]
 script = ExtResource("1_nsgdp")
 number_enemies_spawn = 2
 enemy_scene = ExtResource("2_lmrsb")
 auto_start_timer = true
 time_between_enemies = 6.0
+debug_mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1434561231]
+mesh = SubResource("PrismMesh_pitpm")

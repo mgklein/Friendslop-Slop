@@ -9,6 +9,9 @@ extends Node3D
 @export var auto_start_timer: bool
 @export var time_between_enemies: float
 
+@export_category("Mesh")
+@export var debug_mesh: MeshInstance3D
+
 var enemy_array: Dictionary
 var enemy_counter: int
 var last_position: Vector3
@@ -29,6 +32,7 @@ func _enter_tree():
 
 func _ready():
 	last_position = global_position
+	debug_mesh.visible = false
 
 @rpc("any_peer", "call_local","reliable") # This should likely only be called by the server. The clients should be able to tell the server they want to shoot and then the server shoots.
 func server_spawn_call(pos, dir):

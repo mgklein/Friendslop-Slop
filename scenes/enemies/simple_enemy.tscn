@@ -31,7 +31,7 @@ properties/3/spawn = true
 properties/3/replication_mode = 2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pitpm"]
-radius = 10.0
+radius = 20.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_pitpm"]
 size = Vector3(1, 1, 0.5)

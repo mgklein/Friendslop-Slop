@@ -19238,4 +19238,8 @@ area_size = Vector2(500, 500)
 navigation_mesh = SubResource("NavigationMesh_pitpm")
 
 [node name="EnemySpawner" parent="." unique_id=529778468 instance=ExtResource("11_xba75")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.58531, 2.0377293, -25.849495)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.835526, 2.0377293, -25.849495)
+
+[node name="EnemySpawner2" parent="." unique_id=1377423616 instance=ExtResource("11_xba75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.404675, 11.422432, -93.43161)
+number_enemies_spawn = 10
