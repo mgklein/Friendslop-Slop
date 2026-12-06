@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c0yoa2qxmqpnx"]
+
+[ext_resource type="Script" uid="uid://brx7os804q1y1" path="res://scenes/enemies/enemy_spawner.gd" id="1_nsgdp"]
+[ext_resource type="PackedScene" uid="uid://bxbmht5bqunvx" path="res://scenes/enemies/simple_enemy.tscn" id="2_lmrsb"]
+
+[node name="EnemySpawner" type="Node3D" unique_id=529778468 node_paths=PackedStringArray("spawn_timer")]
+script = ExtResource("1_nsgdp")
+number_enemies_spawn = 2
+enemy_scene = ExtResource("2_lmrsb")
+spawn_timer = NodePath("Timer")
+auto_start_timer = true
+time_between_enemies = 6.0
+
+[node name="Timer" type="Timer" parent="." unique_id=2005031257]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

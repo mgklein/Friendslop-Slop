@@ -60,7 +60,9 @@ func _ready() -> void:
 		ProjectileHandler.catch_up_client.rpc_id(1)
 		return
 	# Now guaranteed to be multiplayer authority
-
+	if multiplayer.get_unique_id() != 1:
+		ProjectileHandler.catch_up_client.rpc_id(1)
+	
 	Global.game_controller.player_controller = self
 	if Global.username: nameplate.text = Global.username
 	camera.current = true
@@ -161,6 +163,7 @@ func jump() -> void:
 
 
 func shoot():
+	print(global_position)
 	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
 
 @rpc("any_peer","call_local") # Can receive damage call from only server projectile handler
