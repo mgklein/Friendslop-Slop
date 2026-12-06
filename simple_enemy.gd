@@ -30,6 +30,7 @@ func _ready() -> void:
 	#connect Signals
 	health_component.died.connect(_on_died)
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	print(get_path())
 
 func _physics_process(delta: float) -> void:
 	# Apply gravity
@@ -97,6 +98,7 @@ func moving_to_target(delta):
 @rpc("authority","call_local") # Can receive damage call from only server projectile handler
 func take_damage(damage, source):
 	health_component.take_damage(damage)
+	print(str(self.name) + " took damage on client " + str(multiplayer.get_unique_id()))
 
 @rpc("authority","call_local") 
 func recalc_targets():

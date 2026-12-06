@@ -46,12 +46,13 @@ func get_new_enemy_name():
 @rpc("authority","call_local","reliable")
 func spawn_enemy(pos, dir,node_name):
 	var new_enemy = enemy_scene.instantiate()
-	self.add_child(new_enemy, true)
 	new_enemy.name = node_name
+	self.add_child(new_enemy, true)
 	new_enemy.global_position = pos
 	new_enemy.global_rotation = dir
 	for i in peers_to_sync:
 		new_enemy.multiplayer_sync_node.set_visibility_for(i, true)
+	print(peers_to_sync)
 
 @rpc("any_peer","call_remote")
 func turn_on_enemy_sync(peer_id_to_sync):
@@ -83,7 +84,7 @@ func catch_up_client():
 func catch_up_self(server_array : Dictionary):
 	for i in server_array:
 		self.spawn_enemy(server_array[i][0],server_array[i][1],i)
-	turn_on_enemy_sync(multiplayer.get_unique_id())
+	turn_on_enemy_sync.rpc(multiplayer.get_unique_id())
 
 
 func _on_timer_timeout():
