@@ -1,21 +1,26 @@
 class_name SimpleEnemy
 extends BaseEnemy
 
+@export_category("Enemy stats")
 @export var follow_speed : float = 3.0
+@export var shoot_timer : Timer
 
-
+@export_category("Navigation info")
 @export var nav_agent: NavigationAgent3D
-@export var state_chart: StateChart
-@export var health_component: HealthComponent
 @export var min_distance_to_target: float
 @export var max_distance_to_target: float
 
-@export var shoot_timer : Timer
+@export_category("Targeting Info")
 @export var recalc_target: Timer
-
 @export var target: Node3D
 @export var target_pos : Vector3
 var strafe_position : Vector3
+
+@export_category("Misc References")
+@export var state_chart: StateChart
+@export var health_component: HealthComponent
+@export var multiplayer_sync_node: MultiplayerSynchronizer
+@export var weapon_node: ItemController
 
 signal shoot_weapon_main
 
@@ -28,6 +33,7 @@ func _ready() -> void:
 	#connect Signals
 	health_component.died.connect(_on_died)
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
+	weapon_node.load_item(1)
 
 func _physics_process(delta: float) -> void:
 	# Apply gravity
@@ -56,8 +62,6 @@ func _on_follow_state_physics_processing(delta: float) -> void:
 	nav_agent.target_position = target.global_position
 	
 	# Get direction towards target
-
-
 	var distance_to_target = check_distance()
 	if  distance_to_target > (min_distance_to_target*min_distance_to_target) and distance_to_target < (max_distance_to_target * max_distance_to_target):
 		state_chart.send_event("toStrafe")
@@ -95,8 +99,9 @@ func moving_to_target(delta):
 @rpc("authority","call_local") # Can receive damage call from only server projectile handler
 func take_damage(damage, source):
 	health_component.take_damage(damage)
+	print(str(self.name) + " took damage on client " + str(multiplayer.get_unique_id()))
 
-@rpc("authority","call_local") # Can receive damage call from any peer
+@rpc("authority","call_local") 
 func recalc_targets():
 	var player_list: Array = get_tree().get_nodes_in_group("Players")
 	var closest_target_dist: float = 9000

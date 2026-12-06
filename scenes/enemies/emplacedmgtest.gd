@@ -9,7 +9,7 @@ signal shoot_weapon_main
 func _ready():
 	target = get_tree().get_first_node_in_group("Train")
 
-func _process(delta):
+func _process(_delta):
 	if target == null:
 		return
 	look_at(target.global_position)

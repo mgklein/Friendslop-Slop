@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqj1qp7f6n06n"]
 
-[ext_resource type="Script" uid="uid://ctxpx7stc0dc7" path="res://scenes/weapons/init_weapon.gd" id="1_eo7p8"]
+[ext_resource type="Script" uid="uid://ctxpx7stc0dc7" path="res://scenes/weapons/item_controller.gd" id="1_eo7p8"]
 
 [node name="Weapon" type="Node3D" unique_id=207957914 node_paths=PackedStringArray("projectileraycast")]
 script = ExtResource("1_eo7p8")

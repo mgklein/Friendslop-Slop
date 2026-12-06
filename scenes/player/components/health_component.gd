@@ -18,7 +18,7 @@ func _ready() -> void:
 	if start_at_max:
 		current_health = max_health
 
-func _process(delta):
+func _process(_delta):
 	if is_alive:
 		return
 	else:
