@@ -57,7 +57,6 @@ func _ready() -> void:
 		set_process(false)
 		set_physics_process(false)
 		#process_mode = Node.PROCESS_MODE_DISABLED
-		ProjectileHandler.catch_up_client.rpc_id(1)
 		return
 	# Now guaranteed to be multiplayer authority
 	if multiplayer.get_unique_id() != 1:

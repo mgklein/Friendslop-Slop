@@ -13,6 +13,7 @@ var enemy_array: Dictionary
 var enemy_counter: int
 var last_position: Vector3
 var peers_to_sync: Array[int] = [1]
+var num_spawned: int = 0
 
 signal enemy_node_sync_on
 
@@ -52,7 +53,7 @@ func spawn_enemy(pos, dir,node_name):
 	new_enemy.global_rotation = dir
 	for i in peers_to_sync:
 		new_enemy.multiplayer_sync_node.set_visibility_for(i, true)
-	print(peers_to_sync)
+	num_spawned += 1
 
 @rpc("any_peer","call_remote")
 func turn_on_enemy_sync(peer_id_to_sync):
@@ -88,6 +89,6 @@ func catch_up_self(server_array : Dictionary):
 
 
 func _on_timer_timeout():
-	if !is_multiplayer_authority():
+	if !is_multiplayer_authority() or num_spawned >= number_enemies_spawn:
 		return
 	server_spawn_call.rpc(global_position,Vector3.ZERO)
