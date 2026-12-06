@@ -4,7 +4,6 @@ extends Node3D
 #Handles all weapon interaction for the individual player or parent
 
 
-
 @onready var item_mesh: PackedScene
 
 @export var camera : Camera3D
@@ -21,6 +20,7 @@ var current_item: Holdable
 var item1: Holdable
 var item2: Holdable
 
+var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null}
 
 signal projectile_info
 
@@ -41,8 +41,8 @@ func _ready():
 
 
 @rpc("any_peer","call_local")
-func load_item(item: Holdable): #function to initialize the weapon. Call this when switching or starting
-	current_item = item
+func load_item(item_key: int): #function to initialize the weapon. Call this when switching or starting
+	current_item = item_dict[item_key]
 	if not current_item:
 		return
 	item_mesh = current_item.mesh
@@ -77,7 +77,12 @@ func shoot_weapon():#Function to shoot the weapon
 	var dir = get_shoot_direction()
 	projectile_info.emit(global_position + (dir * 1.2), dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
-		play_shoot_animation.rpc()
+		animation_player.play("shoot")
+		print(multiplayer.get_unique_id(), ": ",animation_player.current_animation)
+		print(animation_player.is_playing())
+		await get_tree().create_timer(0.2).timeout
+		print(animation_player.current_animation_position)
+		#play_shoot_animation.rpc()
 
 
 func get_shoot_direction(): #Function to determine correct direction to fire projectile. TO DO change this function to just take the raycast from the gun but this requires the gun moving with camera.
