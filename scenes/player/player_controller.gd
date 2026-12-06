@@ -11,6 +11,7 @@ extends CharacterBody3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
 @export var health_comp: HealthComponent
+@export var item_controller: ItemController
 @export_category("Movement Settings")
 @export_group("Easing")
 @export var acceleration: float = 0.2
@@ -55,6 +56,8 @@ func _ready() -> void:
 	if not is_multiplayer_authority():
 		set_process(false)
 		set_physics_process(false)
+		#process_mode = Node.PROCESS_MODE_DISABLED
+		ProjectileHandler.catch_up_client.rpc_id(1)
 		return
 	# Now guaranteed to be multiplayer authority
 	if multiplayer.get_unique_id() != 1:
@@ -94,15 +97,6 @@ func _process(_delta: float) -> void:
 			rpc("sync_train_direction")
 		elif collider_parent.is_in_group("Players"):
 			collider_parent.revived.rpc()
-	
-	#if Input.is_action_just_pressed("train_forward"):
-		#rpc("sync_train_direction", 1, 1)
-	#if Input.is_action_just_pressed("train_reverse"):
-		#rpc("sync_train_direction", -1, 1)
-	#if Input.is_action_just_released("train_forward"):
-		#rpc("sync_train_direction", 1, 0)
-	#if Input.is_action_just_released("train_reverse"):
-		#rpc("sync_train_direction", -1, 0)
 
 
 func _physics_process(delta: float) -> void:

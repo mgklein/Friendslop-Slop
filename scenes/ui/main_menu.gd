@@ -18,6 +18,7 @@ const WORLD_TRACK = "uid://17nxn1glan6p"
 const WORLD_PROCEDURAL = "uid://ppc40eff8d81"
 const WORLD_LOW_POLY = "uid://dp5xr5kwe7oqq"
 const WORLD_LOW_POLY_GUNNAR = "uid://bt4yddrj6enen"
+const PLAYER_HUD = "uid://dx3bluyumfn5d"
 
 
 # Called when the node enters the scene tree for the first time.
@@ -55,11 +56,13 @@ func on_join():
 
 func add_world():
 	Global.game_controller.change_level_scene(WORLD_LOW_POLY)
+	Global.game_controller.change_hud_scene(PLAYER_HUD)
 	hide()
 
 
 func add_world_2():
 	Global.game_controller.change_level_scene(WORLD_LOW_POLY_GUNNAR)
+	Global.game_controller.change_hud_scene(PLAYER_HUD)
 	hide()
 
 

@@ -1,10 +1,10 @@
 @tool
+class_name ItemController
 extends Node3D
 #Handles all weapon interaction for the individual player or parent
 
-@export var WEAPON_TYPE : Weapons
 
-@onready var weapon_mesh: PackedScene
+@onready var item_mesh: PackedScene
 
 @export var camera : Camera3D
 @export var projectileraycast: RayCast3D
@@ -16,42 +16,73 @@ extends Node3D
 var shoot_direction : Vector3
 var animation_player: AnimationPlayer
 
+var current_item: Holdable
+var item1: Holdable
+var item2: Holdable
+
+var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null}
+
 signal projectile_info
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	load_weapon()
 	if player_node == null:
 		return
 	if player_node.is_in_group("Players"):
 		print("parent is player")
 		camera = %Camera3D
+	item1 = preload("uid://dbdq1fum4tksn") #AK resource
+	item2 = null
+	if not is_multiplayer_authority():
+		return
+	await get_tree().process_frame
+	if Global.game_controller.current_hud and Global.game_controller.current_hud is PlayerHUD:
+		Global.game_controller.current_hud.item_1_texture.texture = item1.icon
 
 
-func load_weapon(): #function to initialize the weapon. Call this when switching or starting
-	weapon_mesh = WEAPON_TYPE.mesh
-	var weapon_model = weapon_mesh.instantiate()
-	add_child(weapon_model,true)
-	weapon_model.position = WEAPON_TYPE.position
-	weapon_model.rotation_degrees = WEAPON_TYPE.rotation
-	var num_childs = weapon_model.get_child_count()
-	if weapon_model.get_child(num_childs-1) is AnimationPlayer:
-		animation_player = weapon_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+@rpc("any_peer","call_local")
+func load_item(item_key: int): #function to initialize the weapon. Call this when switching or starting
+	current_item = item_dict[item_key]
+	if not current_item:
+		return
+	item_mesh = current_item.mesh
+	var item_model = item_mesh.instantiate()
+	add_child(item_model,true)
+	item_model.position = current_item.position
+	item_model.rotation_degrees = current_item.rotation
+	var num_childs = item_model.get_child_count()
+	if item_model.get_child(num_childs-1) is AnimationPlayer:
+		animation_player = item_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+
+
+@rpc("any_peer","call_local")
+func unload_item():
+	for child in get_children():
+		child.queue_free()
+	current_item = null
+	animation_player = null
 
 
 @rpc("any_peer","call_local")
 func play_shoot_animation():
 	animation_player.play("shoot")
 
+
 @rpc("any_peer", "call_local")
 func shoot_weapon():#Function to shoot the weapon
-	if !WEAPON_TYPE.shootable:
+	if current_item is not Weapon:
+		return
+	if !current_item.shootable:
 		return
 	var dir = get_shoot_direction()
-	projectile_info.emit(global_position + (dir * 1.2), dir, WEAPON_TYPE.projectile_speed,WEAPON_TYPE.name) #send signal back to playercontroller with information on the projectile
+	projectile_info.emit(global_position + (dir * 1.2), dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
-		play_shoot_animation.rpc()
-
+		animation_player.play("shoot")
+		print(multiplayer.get_unique_id(), ": ",animation_player.current_animation)
+		print(animation_player.is_playing())
+		await get_tree().create_timer(0.2).timeout
+		print(animation_player.current_animation_position)
+		#play_shoot_animation.rpc()
 
 
 func get_shoot_direction(): #Function to determine correct direction to fire projectile. TO DO change this function to just take the raycast from the gun but this requires the gun moving with camera.
