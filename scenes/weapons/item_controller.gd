@@ -68,7 +68,7 @@ func play_shoot_animation():
 	animation_player.play("shoot")
 
 
-@rpc("any_peer", "call_local")
+#@rpc("any_peer", "call_local")
 func shoot_weapon():#Function to shoot the weapon
 	if current_item is not Weapon:
 		return
@@ -77,12 +77,7 @@ func shoot_weapon():#Function to shoot the weapon
 	var dir = get_shoot_direction()
 	projectile_info.emit(global_position + (dir * 1.2), dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null:
-		animation_player.play("shoot")
-		print(multiplayer.get_unique_id(), ": ",animation_player.current_animation)
-		print(animation_player.is_playing())
-		await get_tree().create_timer(0.2).timeout
-		print(animation_player.current_animation_position)
-		#play_shoot_animation.rpc()
+		play_shoot_animation.rpc()
 
 
 func get_shoot_direction(): #Function to determine correct direction to fire projectile. TO DO change this function to just take the raycast from the gun but this requires the gun moving with camera.
