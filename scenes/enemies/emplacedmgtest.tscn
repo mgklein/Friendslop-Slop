@@ -2,18 +2,25 @@
 
 [ext_resource type="Script" uid="uid://0sci5x5358wk" path="res://scenes/enemies/emplacedmgtest.gd" id="1_8epgy"]
 [ext_resource type="PackedScene" uid="uid://dqj1qp7f6n06n" path="res://scenes/weapons/weapon.tscn" id="2_x85sf"]
-[ext_resource type="Resource" uid="uid://bevaerbg7e05y" path="res://assets/weapons/gunemplacement/gunemplacement_mg_test.tres" id="3_x85sf"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pitpm"]
 radius = 63.227
 
-[node name="Emplacedmgtest" type="Node3D" unique_id=674808214 node_paths=PackedStringArray("weapon_node", "shoot_timer")]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_8epgy"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Emplacedmgtest" type="Node3D" unique_id=674808214 node_paths=PackedStringArray("shoot_timer", "multiplayer_sync_node", "weapon_node")]
 script = ExtResource("1_8epgy")
-weapon_node = NodePath("Weapon")
 shoot_timer = NodePath("Timer")
+multiplayer_sync_node = NodePath("MultiplayerSynchronizer")
+weapon_node = NodePath("Weapon")
 
 [node name="Weapon" parent="." unique_id=207957914 instance=ExtResource("2_x85sf")]
-WEAPON_TYPE = ExtResource("3_x85sf")
 
 [node name="Timer" type="Timer" parent="." unique_id=748721301]
 wait_time = 0.5
@@ -23,6 +30,10 @@ autostart = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="detectionarea" unique_id=1041398230]
 shape = SubResource("SphereShape3D_pitpm")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=682777444]
+replication_config = SubResource("SceneReplicationConfig_8epgy")
+public_visibility = false
 
 [connection signal="shoot_weapon_main" from="." to="Weapon" method="_on_simple_enemy_shoot_weapon_main"]
 [connection signal="projectile_info" from="Weapon" to="." method="_on_weapon_projectile_info"]

@@ -58,6 +58,7 @@ func spawn_enemy(pos, dir,node_name):
 	for i in peers_to_sync:
 		new_enemy.multiplayer_sync_node.set_visibility_for(i, true)
 	num_spawned += 1
+	print("spawned enemy " + str(new_enemy.name) + "at " + str(new_enemy.global_position))
 
 @rpc("any_peer","call_remote")
 func turn_on_enemy_sync(peer_id_to_sync):

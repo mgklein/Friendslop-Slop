@@ -22,7 +22,9 @@ var current_item: Holdable
 var item1: Holdable
 var item2: Holdable
 
-var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null}
+
+
+var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null, 3:preload("res://assets/weapons/gunemplacement/gunemplacement_mg_test.tres")}
 
 signal projectile_info
 

@@ -1,8 +1,97 @@
 [gd_scene format=3 uid="uid://c1574inxe0is4"]
 
 [ext_resource type="PackedScene" uid="uid://d1nipnd1tbytx" path="res://assets/weapons/gunemplacement/gunemplacement.glb" id="1_h0o8d"]
+[ext_resource type="Texture2D" uid="uid://bn1xisrv42go8" path="res://assets/textures/flare/flare.png" id="2_wk1dd"]
+[ext_resource type="AudioStream" uid="uid://dox7jqamtuiu3" path="res://assets/audio/876004__signaturesoundsorg__gun_shot_85.mp3" id="3_hn470"]
+
+[sub_resource type="Animation" id="Animation_r3ob2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("muzzleflash1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("muzzleflash2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lldep"]
+resource_name = "shoot"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("muzzleflash1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("muzzleflash2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hd87f"]
+_data = {
+&"RESET": SubResource("Animation_r3ob2"),
+&"shoot": SubResource("Animation_lldep")
+}
 
 [node name="gunemplacement" unique_id=1827310542 instance=ExtResource("1_h0o8d")]
 
-[node name="TurretBase-animcol" parent="." index="0" unique_id=556914086]
-transform = Transform3D(1.8130777, 0, 0, 0, 0.5774101, 0, 0, 0, 1.8130777, -0.19079861, 1.3071089, -0.10473895)
+[node name="TurretBase-animcol" parent="." index="0" unique_id=189716299]
+transform = Transform3D(-1.8130777, 0, -1.5850429e-07, 0, 0.5774101, 0, 1.5850429e-07, 0, -1.8130777, -0.19079861, 1.3071089, -0.10473895)
+
+[node name="GunSupportVerticalRotation-animcol" parent="TurretBase-animcol/GunBase-animcol" parent_id_path=PackedInt32Array(1907676162) index="0" unique_id=732505592]
+transform = Transform3D(2.1529809e-07, 1.0336195, 0, -1.1057532, 2.0125314e-07, 0, 0, 0, 0.56435585, 0, 1.0057249, -0.11274171)
+
+[node name="muzzleflash1" type="Sprite3D" parent="." index="1" unique_id=1609229862]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.17526798, 3.170908, 6.7004066)
+modulate = Color(1, 1, 1, 0)
+billboard = 2
+texture = ExtResource("2_wk1dd")
+
+[node name="muzzleflash2" type="Sprite3D" parent="." index="2" unique_id=874993979]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, -0.17526798, 3.170908, 6.7004066)
+modulate = Color(1, 1, 1, 0)
+billboard = 2
+texture = ExtResource("2_wk1dd")
+
+[node name="RayCast3D" type="RayCast3D" parent="." index="3" unique_id=1488387753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18760923, 3.1597075, 7.4092956)
+target_position = Vector3(0, 0, 1)
+collide_with_bodies = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=919695068]
+libraries/ = SubResource("AnimationLibrary_hd87f")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1282042012]
+stream = ExtResource("3_hn470")

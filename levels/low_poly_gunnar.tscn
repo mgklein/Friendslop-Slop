@@ -11,6 +11,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dp7k8v8phxp2o" path="res://assets/nature/fir_psx.glb" id="9_mv7g1"]
 [ext_resource type="Script" uid="uid://cdd8igd1536ik" path="res://levels/foliage_trees.gd" id="10_qhqvi"]
 [ext_resource type="PackedScene" uid="uid://c0yoa2qxmqpnx" path="res://scenes/enemies/enemy_spawner.tscn" id="11_xba75"]
+[ext_resource type="PackedScene" uid="uid://bcy3m78kcvkn3" path="res://scenes/enemies/emplacedmgtest.tscn" id="12_2f074"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1esiv"]
 
@@ -19239,7 +19240,13 @@ navigation_mesh = SubResource("NavigationMesh_pitpm")
 
 [node name="EnemySpawner" parent="." unique_id=529778468 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.835526, 2.0377293, -25.849495)
+number_enemies_spawn = 1
 
 [node name="EnemySpawner2" parent="." unique_id=1377423616 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.404675, 11.422432, -93.43161)
 number_enemies_spawn = 10
+
+[node name="EnemySpawner3" parent="." unique_id=1042249172 instance=ExtResource("11_xba75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.61127, 5.928502, -43.950703)
+number_enemies_spawn = 1
+enemy_scene = ExtResource("12_2f074")
