@@ -77,9 +77,15 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 modulate = Color(1, 1, 1, 0)
 texture = ExtResource("2_ove1p")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="8" unique_id=1528781471]
+[node name="RayCast3D" type="RayCast3D" parent="." index="8" unique_id=1128729186]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.10486996, 1.3148156)
+target_position = Vector3(0, 0, 1)
+collision_mask = 0
+collide_with_bodies = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="9" unique_id=1528781471]
 libraries/ = SubResource("AnimationLibrary_g2hai")
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="9" unique_id=163735403]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." index="10" unique_id=163735403]
 stream = ExtResource("3_loegm")
 volume_db = -34.392

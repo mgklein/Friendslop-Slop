@@ -7,7 +7,7 @@ extends Node
 var game_controller: GameController
 var level: Node3D
 var spawn_container: Node3D
-var proj_speed: float = 40.0
+var proj_speed: float = 4.0
 var projectile_array: Dictionary
 var projectile_counter: int
 
@@ -57,8 +57,9 @@ func catch_up_client():
 @rpc("authority","call_local")
 func catch_up_self(server_array : Dictionary):
 	for i in server_array:
-		self.spawn_projectile(server_array[i][0],server_array[i][1],0,server_array[i][2],i)
-	print(server_array)
+		var i_dict = server_array.get(i)
+		self.spawn_projectile(i_dict[0],i_dict[1],0,i_dict[2],i)
+
 
 @rpc("any_peer", "call_local","reliable") # This should likely only be called by the server. The clients should be able to tell the server they want to shoot and then the server shoots.
 func shoot_ball(pos, dir, force,proj_name):
@@ -81,16 +82,18 @@ func spawn_projectile(pos, dir, force,proj_name,node_name):
 	#new_bullet.source = multiplayer.get_remote_sender_id()
 	spawn_container.add_child(new_bullet, true)
 	new_bullet.global_position = pos
-	new_bullet.global_rotation = dir
+	new_bullet.transform.basis = dir
 	new_bullet.get_child(2).body_entered.connect(on_projectile_collide.bind(new_bullet))
 	new_bullet.get_child(1).timeout.connect(on_projectile_timeout.bind(new_bullet))
 	if !projectile_array.has(new_bullet.name):
-		projectile_array.get_or_add(new_bullet.name,[new_bullet.global_position,new_bullet.global_rotation, proj_name])
+		projectile_array.get_or_add(new_bullet.name,[new_bullet.global_position,new_bullet.global_transform.basis, proj_name])
+
+
 
 func move_projectiles(delta):
 	for i in spawn_container.get_children():
-		i.position += i.global_rotation * proj_speed * delta
-		projectile_array.set(i.name,[i.global_position,i.global_rotation, projectile_array.get(i.name)[2]])
+		i.position += i.transform.basis * Vector3(0,0, proj_speed * delta)
+		projectile_array.set(i.name,[i.global_position,i.global_transform.basis, projectile_array.get(i.name)[2]])
 	# This will be used to move all projectiles in the scene. They likely will not be physics objects anymore. I don't think there's any need. This will replace the functions in shoot ball function
 	# This function will also be called in a for loop under the process function
 

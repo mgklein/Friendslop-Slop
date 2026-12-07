@@ -16,6 +16,7 @@ extends Node3D
 var shoot_direction : Vector3
 var animation_player: AnimationPlayer
 var audio_player: AudioStreamPlayer3D
+var barrel_ray: RayCast3D
 
 var current_item: Holdable
 var item1: Holdable
@@ -52,10 +53,12 @@ func load_item(item_key: int): #function to initialize the weapon. Call this whe
 	item_model.position = current_item.position
 	item_model.rotation_degrees = current_item.rotation
 	var num_childs = item_model.get_child_count()
+	if item_model.get_child(num_childs-3) is RayCast3D:
+		barrel_ray = item_model.get_child(num_childs-3) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 	if item_model.get_child(num_childs-2) is AnimationPlayer:
 		animation_player = item_model.get_child(num_childs-2) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 	if item_model.get_child(num_childs-1) is AudioStreamPlayer3D:
-		audio_player = item_model.get_child(num_childs-1) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+		audio_player = item_model.get_child(num_childs-1) # Selects the last node as the audioplayer
 
 
 @rpc("any_peer","call_local")
@@ -80,13 +83,15 @@ func shoot_weapon():#Function to shoot the weapon
 	if !current_item.shootable:
 		return
 	var dir = get_shoot_direction()
-	projectile_info.emit(global_position + (dir * 1.2), dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
+	projectile_info.emit(barrel_ray.global_position, dir, current_item.projectile_speed,current_item.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null and audio_player != null:
 		play_shoot_animation.rpc()
 
 
 func get_shoot_direction(): #Function to determine correct direction to fire projectile. TO DO change this function to just take the raycast from the gun but this requires the gun moving with camera.
 	# This will eventually just follow the raycast node in each weapon for the shooting position and direction of the bullet making this entire function obsolete. 
+	if barrel_ray:
+		return barrel_ray.global_transform.basis
 	if player_node == null:
 		return shoot_direction
 	if player_node.is_in_group("Players"): # Or maybe we can somehow sync a raycast from the viewport/camera to the raycast of the weapon. Then there would still be a need for the way players handle weapon aiming and the way enemies handle it

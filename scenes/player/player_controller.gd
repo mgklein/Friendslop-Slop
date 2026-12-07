@@ -162,7 +162,6 @@ func jump() -> void:
 
 
 func shoot():
-	print(global_position)
 	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
 
 @rpc("any_peer","call_local") # Can receive damage call from only server projectile handler
