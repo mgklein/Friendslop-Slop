@@ -1,13 +1,20 @@
 extends Node3D
 
-@export var weapon_node: Node3D
+
 @export var shoot_timer : Timer
+
+@export_category("Misc References")
+@export var state_chart: StateChart
+@export var health_component: HealthComponent
+@export var multiplayer_sync_node: MultiplayerSynchronizer
+@export var weapon_node: ItemController
 
 var target : Node3D
 signal shoot_weapon_main
 
 func _ready():
 	target = get_tree().get_first_node_in_group("Train")
+	weapon_node.load_item(3)
 
 func _process(_delta):
 	if target == null:
