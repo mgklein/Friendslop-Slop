@@ -7,7 +7,7 @@ extends Node
 var game_controller: GameController
 var level: Node3D
 var spawn_container: Node3D
-var proj_speed: float = 4.0
+var proj_speed: float = 80.0
 var projectile_array: Dictionary
 var projectile_counter: int
 
