@@ -5,7 +5,7 @@ extends Node3D
 
 @export_category("Misc References")
 @export var state_chart: StateChart
-@export var health_component: HealthComponent
+#@export var health_component: HealthComponent
 @export var multiplayer_sync_node: MultiplayerSynchronizer
 @export var weapon_node: ItemController
 

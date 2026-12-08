@@ -1,4 +1,4 @@
-class_name HealthComponent extends Node
+class_name HealthComponent extends BaseComponent
 
 # Reusable health component for any entity (player, enemies, destructibles)
 # This component script MUST be the direct child of the node that uses health.
@@ -14,11 +14,14 @@ signal died()
 @export var is_alive: bool = true
 
 
-func _ready() -> void:
+func bind(owner: Node):
+	super.bind(owner)
+	
 	if start_at_max:
 		current_health = max_health
 
-func _process(_delta):
+
+func update(_delta: float):
 	if is_alive:
 		return
 	else:
@@ -34,7 +37,7 @@ func take_damage(amount: float, source: Node3D = null) -> void:
 	damage_taken.emit(actual_damage, source)
 	health_changed.emit(current_health, max_health)
 	
-	print(get_parent().name, " took ", actual_damage, " damage. Health: ", current_health, "/", max_health)
+	print(actor.name, " took ", actual_damage, " damage. Health: ", current_health, "/", max_health)
 	
 	if current_health <= 0.0:
 		_handle_death()
@@ -58,4 +61,4 @@ func _handle_death() -> void:
 	current_health = 0.0
 	died.emit()
 	
-	print(get_parent().name, "died!")
+	print(actor.name, "died!")

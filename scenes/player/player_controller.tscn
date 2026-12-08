@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bbc1yja4ac31j" path="res://scenes/player/player_controller.gd" id="1_5tt2p"]
 [ext_resource type="Script" uid="uid://bonvjlf2ny5v4" path="res://scenes/player/components/health_component.gd" id="2_5afdu"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="2_oal2v"]
+[ext_resource type="Script" uid="uid://457tyhawinwo" path="res://scenes/player/components/base_component.gd" id="2_rm031"]
 [ext_resource type="Script" uid="uid://dodv4hg6lrtxw" path="res://scenes/player/components/mouse_capture.gd" id="3_m7hbg"]
 [ext_resource type="AudioStream" uid="uid://dnsphhrdcqrkb" path="res://assets/audio/assets_sound_click.mp3" id="4_2k8ub"]
 [ext_resource type="Script" uid="uid://chbm42o8bh5v8" path="res://scenes/player/camera_controller.gd" id="4_5afdu"]
@@ -26,9 +27,13 @@
 [ext_resource type="Script" uid="uid://skbeyyrfygfu" path="res://scenes/player/components/states/airborne_state.gd" id="18_cv1cy"]
 [ext_resource type="Script" uid="uid://i2pweqjli68m" path="res://scenes/player/components/states/crouching_state.gd" id="18_wpncg"]
 [ext_resource type="PackedScene" uid="uid://dqj1qp7f6n06n" path="res://scenes/weapons/weapon.tscn" id="23_aoka8"]
-[ext_resource type="Script" uid="uid://b6nacy4ip4iid" path="res://scenes/player/no_item_state.gd" id="27_rm031"]
-[ext_resource type="Script" uid="uid://cmdm1rb8msq7h" path="res://scenes/player/item_1_state.gd" id="28_w8fo0"]
-[ext_resource type="Script" uid="uid://cmc8a4sm0hnau" path="res://scenes/player/item_2_state.gd" id="29_4e2q6"]
+[ext_resource type="Script" uid="uid://b6nacy4ip4iid" path="res://scenes/player/components/states/no_item_state.gd" id="27_rm031"]
+[ext_resource type="Script" uid="uid://cmdm1rb8msq7h" path="res://scenes/player/components/states/item_1_state.gd" id="28_w8fo0"]
+[ext_resource type="Script" uid="uid://cmc8a4sm0hnau" path="res://scenes/player/components/states/item_2_state.gd" id="29_4e2q6"]
+
+[sub_resource type="Resource" id="Resource_w8fo0"]
+script = ExtResource("2_5afdu")
+metadata/_custom_type_script = "uid://bonvjlf2ny5v4"
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
 radius = 0.1
@@ -70,17 +75,19 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="PlayerController" type="CharacterBody3D" unique_id=739378603 node_paths=PackedStringArray("state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "standing_raycast", "health_comp", "item_controller")]
+[node name="PlayerController" type="CharacterBody3D" unique_id=739378603 node_paths=PackedStringArray("state_chart", "standing_collision", "crouching_collision", "crouch_check", "interaction_raycast", "standing_raycast", "item_controller")]
 collision_layer = 9
 collision_mask = 3
 script = ExtResource("1_5tt2p")
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_w8fo0")])
 state_chart = NodePath("StateChart")
 standing_collision = NodePath("StandingCollision")
 crouching_collision = NodePath("CrouchingCollision")
 crouch_check = NodePath("CrouchCheck")
 interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
 standing_raycast = NodePath("StandingRaycast")
-health_comp = NodePath("HealthComponent")
+health_comp = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_5afdu"),"max_health":100.0,"start_at_max":true,"current_health":0.0,"is_alive":true)
+
 item_controller = NodePath("CameraController/ItemRotation/ItemController")
 
 [node name="StateChartDebugger" parent="." unique_id=1601106863 instance=ExtResource("2_oal2v")]
@@ -94,8 +101,7 @@ grow_vertical = 1
 scale = Vector2(0.5, 0.5)
 initial_node_to_watch = NodePath("../StateChart")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=2061361496]
-script = ExtResource("2_5afdu")
+[node name="HealthComponent" type="Node" parent="." unique_id=796682769]
 
 [node name="Components" type="Node" parent="." unique_id=1561759663]
 
@@ -404,7 +410,6 @@ script = ExtResource("28_w8fo0")
 script = ExtResource("29_4e2q6")
 
 [connection signal="shoot_weapon" from="." to="CameraController/ItemRotation/ItemController" method="_on_player_controller_shoot_weapon"]
-[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
 [connection signal="projectile_info" from="CameraController/ItemRotation/ItemController" to="." method="_on_weapon_projectile_info"]
 [connection signal="state_physics_processing" from="StateChart/Root/Riding/Level" to="StateMachine/RidingState/LevelState" method="_on_level_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Riding/Train" to="StateMachine/RidingState/TrainState" method="_on_train_state_physics_processing"]

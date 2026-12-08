@@ -1,6 +1,9 @@
 class_name SimpleEnemy
 extends BaseEnemy
 
+@export_category("Components")
+@export var components: Array[BaseComponent]
+
 @export_category("Enemy stats")
 @export var follow_speed : float = 3.0
 @export var shoot_timer : Timer
@@ -18,7 +21,7 @@ var strafe_position : Vector3
 
 @export_category("Misc References")
 @export var state_chart: StateChart
-@export var health_component: HealthComponent
+#@export var health_component: HealthComponent
 @export var multiplayer_sync_node: MultiplayerSynchronizer
 @export var weapon_node: ItemController
 
@@ -31,7 +34,8 @@ func _ready() -> void:
 	target = get_tree().get_first_node_in_group("Players")
 	target_pos = target.global_position
 	#connect Signals
-	health_component.died.connect(_on_died)
+	_bind_components()
+	get_component(HealthComponent).died.connect(_on_died)
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	weapon_node.load_item(1)
 
@@ -41,6 +45,24 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 20.0 * delta
 	
 	move_and_slide()
+
+
+func _update_components(delta):
+	for comp: BaseComponent in components:
+		comp.update(delta)
+
+
+func _bind_components():
+	for comp: BaseComponent in components:
+		comp.bind(self)
+
+
+func get_component(request: Object):
+	for comp: BaseComponent in components:
+		if is_instance_of(comp,request):
+			return comp
+	return null
+
 
 func on_triggered() -> void:
 	state_chart.send_event("toFollow")
@@ -98,7 +120,7 @@ func moving_to_target(delta):
 
 @rpc("authority","call_local") # Can receive damage call from only server projectile handler
 func take_damage(damage, source):
-	health_component.take_damage(damage)
+	get_component(HealthComponent).take_damage(damage)
 	print(str(self.name) + " took damage on client " + str(multiplayer.get_unique_id()))
 
 @rpc("authority","call_local") 

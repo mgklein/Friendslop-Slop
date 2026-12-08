@@ -3,6 +3,8 @@ extends CharacterBody3D
 
 
 @export var debug: bool = false
+@export_category("Components")
+@export var components: Array[BaseComponent]
 @export_category("References")
 @export var state_chart: StateChart
 @export var standing_collision: CollisionShape3D
@@ -53,6 +55,9 @@ func _ready() -> void:
 	nameplate.text = name
 	hit_marker.hide()
 	
+	_bind_components()
+	get_component(HealthComponent).died.connect(_on_health_component_died)
+
 	if not is_multiplayer_authority():
 		set_process(false)
 		set_physics_process(false)
@@ -70,9 +75,11 @@ func _ready() -> void:
 	platform_on_leave = CharacterBody3D.PLATFORM_ON_LEAVE_ADD_VELOCITY
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if immobile:
 		return
+	
+	_update_components(delta)
 	
 	if Input.is_action_just_pressed("shoot"):
 		shoot()
@@ -130,6 +137,23 @@ func _physics_process(delta: float) -> void:
 		#velocity.y = JUMP_VELOCITY
 
 	move_and_slide()
+
+
+func _update_components(delta):
+	for comp: BaseComponent in components:
+		comp.update(delta)
+
+
+func _bind_components():
+	for comp: BaseComponent in components:
+		comp.bind(self)
+
+
+func get_component(request: Object):
+	for comp: BaseComponent in components:
+		if is_instance_of(comp,request):
+			return comp
+	return null
 
 
 func update_rotation(rotation_input) -> void:

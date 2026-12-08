@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://bxbmht5bqunvx"]
 
 [ext_resource type="Script" uid="uid://diyqcqlpormw8" path="res://simple_enemy.gd" id="1_2kgy0"]
+[ext_resource type="Script" uid="uid://457tyhawinwo" path="res://scenes/player/components/base_component.gd" id="2_fgow6"]
 [ext_resource type="Script" uid="uid://bonvjlf2ny5v4" path="res://scenes/player/components/health_component.gd" id="2_ho7jy"]
 [ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="3_fgow6"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="4_qwvii"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_wlamu"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_cf2kt"]
 [ext_resource type="PackedScene" uid="uid://dqj1qp7f6n06n" path="res://scenes/weapons/weapon.tscn" id="7_fgow6"]
+
+[sub_resource type="Resource" id="Resource_2kgy0"]
+script = ExtResource("2_ho7jy")
+metadata/_custom_type_script = "uid://bonvjlf2ny5v4"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pitpm"]
 albedo_color = Color(0.5803922, 0.39607844, 0.3137255, 1)
@@ -36,17 +41,19 @@ radius = 20.0
 [sub_resource type="PrismMesh" id="PrismMesh_pitpm"]
 size = Vector3(1, 1, 0.5)
 
-[node name="SimpleEnemy" type="CharacterBody3D" unique_id=401680372 node_paths=PackedStringArray("shoot_timer", "nav_agent", "recalc_target", "state_chart", "health_component", "multiplayer_sync_node", "weapon_node")]
+[node name="SimpleEnemy" type="CharacterBody3D" unique_id=401680372 node_paths=PackedStringArray("shoot_timer", "nav_agent", "recalc_target", "state_chart", "multiplayer_sync_node", "weapon_node")]
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_2kgy0")
+components = Array[ExtResource("2_fgow6")]([SubResource("Resource_2kgy0")])
 shoot_timer = NodePath("ShootTimer")
 nav_agent = NodePath("NavigationAgent3D")
 min_distance_to_target = 5.0
 max_distance_to_target = 15.0
 recalc_target = NodePath("RecalcTarget")
 state_chart = NodePath("StateChart")
-health_component = NodePath("HealthComponent")
+health_component = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_ho7jy"),"max_health":2.0,"start_at_max":true,"current_health":0.0,"is_alive":true,"metadata/_custom_type_script":"uid://bonvjlf2ny5v4")
+
 multiplayer_sync_node = NodePath("MultiplayerSynchronizer")
 weapon_node = NodePath("WeaponRotation/Weapon")
 
@@ -57,11 +64,6 @@ mesh = SubResource("CapsuleMesh_pitpm")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1848175387]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_pitpm")
-
-[node name="HealthComponent" type="Node" parent="." unique_id=992374813]
-script = ExtResource("2_ho7jy")
-max_health = 2.0
-metadata/_custom_type_script = "uid://bonvjlf2ny5v4"
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1775486867]
 target_desired_distance = 1.1
