@@ -12,7 +12,6 @@ extends CharacterBody3D
 @export var crouch_check: ShapeCast3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
-@export var health_comp: HealthComponent
 @export var item_controller: ItemController
 @export_category("Movement Settings")
 @export_group("Easing")
@@ -190,7 +189,7 @@ func shoot():
 
 @rpc("any_peer","call_local") # Can receive damage call from only server projectile handler
 func take_damage(damage, source):
-	health_comp.take_damage(damage)
+	get_component(HealthComponent).take_damage(damage)
 
 @rpc("any_peer", "call_local")
 func register_hit(is_dead = false):#commenting this function out. Currently just returning
@@ -217,7 +216,7 @@ func sync_train_moving():
 @rpc("any_peer", "call_local", "reliable")
 func revived():
 	if immobile:
-		health_comp.heal(10)
+		get_component(HealthComponent).heal(10)
 		immobile = false
 		print(str(multiplayer.get_unique_id()) + " is no longer immobile")
 

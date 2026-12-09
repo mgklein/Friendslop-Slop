@@ -31,7 +31,7 @@
 [ext_resource type="Script" uid="uid://cmdm1rb8msq7h" path="res://scenes/player/components/states/item_1_state.gd" id="28_w8fo0"]
 [ext_resource type="Script" uid="uid://cmc8a4sm0hnau" path="res://scenes/player/components/states/item_2_state.gd" id="29_4e2q6"]
 
-[sub_resource type="Resource" id="Resource_w8fo0"]
+[sub_resource type="Resource" id="Resource_fq3by"]
 script = ExtResource("2_5afdu")
 metadata/_custom_type_script = "uid://bonvjlf2ny5v4"
 
@@ -79,15 +79,13 @@ corner_radius_bottom_left = 5
 collision_layer = 9
 collision_mask = 3
 script = ExtResource("1_5tt2p")
-components = Array[ExtResource("2_rm031")]([SubResource("Resource_w8fo0")])
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_fq3by")])
 state_chart = NodePath("StateChart")
 standing_collision = NodePath("StandingCollision")
 crouching_collision = NodePath("CrouchingCollision")
 crouch_check = NodePath("CrouchCheck")
 interaction_raycast = NodePath("CameraController/Camera3D/InteractionRaycast")
 standing_raycast = NodePath("StandingRaycast")
-health_comp = Object(Node,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("2_5afdu"),"max_health":100.0,"start_at_max":true,"current_health":0.0,"is_alive":true)
-
 item_controller = NodePath("CameraController/ItemRotation/ItemController")
 
 [node name="StateChartDebugger" parent="." unique_id=1601106863 instance=ExtResource("2_oal2v")]
@@ -100,8 +98,6 @@ grow_horizontal = 1
 grow_vertical = 1
 scale = Vector2(0.5, 0.5)
 initial_node_to_watch = NodePath("../StateChart")
-
-[node name="HealthComponent" type="Node" parent="." unique_id=796682769]
 
 [node name="Components" type="Node" parent="." unique_id=1561759663]
 
