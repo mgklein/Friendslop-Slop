@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="7_y4pjd"]
 [ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="8_mxnws"]
 [ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="9_3y0ka"]
+[ext_resource type="Script" uid="uid://p3lb7vrl1h0i" path="res://scenes/player/components/weapon_component.gd" id="10_4e2q6"]
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="10_m6lbn"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="11_rgtnl"]
 [ext_resource type="Script" uid="uid://tt5bqkdvjjnw" path="res://scenes/player/components/state_machine.gd" id="12_ggkdx"]
@@ -49,10 +50,18 @@ height = 1.0
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
 radius = 0.1
 
+[sub_resource type="Resource" id="Resource_rm031"]
+script = ExtResource("3_m7hbg")
+metadata/_custom_type_script = "uid://dodv4hg6lrtxw"
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_3nb03"]
 top_radius = 0.3
 bottom_radius = 0.1
 height = 1.0
+
+[sub_resource type="Resource" id="Resource_w8fo0"]
+script = ExtResource("10_4e2q6")
+metadata/_custom_type_script = "uid://p3lb7vrl1h0i"
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rm031"]
 properties/0/path = NodePath(".:position")
@@ -99,11 +108,6 @@ grow_vertical = 1
 scale = Vector2(0.5, 0.5)
 initial_node_to_watch = NodePath("../StateChart")
 
-[node name="Components" type="Node" parent="." unique_id=1561759663]
-
-[node name="MouseCapture" type="Node" parent="Components" unique_id=486104014]
-script = ExtResource("3_m7hbg")
-
 [node name="StandingCollision" type="CollisionShape3D" parent="." unique_id=1568447067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_riqys")
@@ -120,12 +124,12 @@ shape = SubResource("CapsuleShape3D_bhunq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_bhunq")
 
-[node name="CameraController" type="Node3D" parent="." unique_id=1036590572 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
+[node name="CameraController" type="Node3D" parent="." unique_id=1036590572 node_paths=PackedStringArray("player_controller")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 script = ExtResource("4_5afdu")
 player_controller = NodePath("..")
-component_mouse_capture = NodePath("../Components/MouseCapture")
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_rm031")])
 
 [node name="Head" type="MeshInstance3D" parent="CameraController" unique_id=727940332]
 unique_name_in_owner = true
@@ -145,6 +149,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21956436, -0.032565594, 0)
 
 [node name="ItemController" parent="CameraController/ItemRotation" unique_id=207957914 node_paths=PackedStringArray("camera", "player_node") instance=ExtResource("23_aoka8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009830967, -0.109024286, -0.51231146)
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_w8fo0")])
 camera = NodePath("../../Camera3D")
 player_node = NodePath("../../..")
 
@@ -405,8 +410,6 @@ script = ExtResource("28_w8fo0")
 [node name="Item2State" type="Node" parent="StateMachine/InventoryState" unique_id=747519822]
 script = ExtResource("29_4e2q6")
 
-[connection signal="shoot_weapon" from="." to="CameraController/ItemRotation/ItemController" method="_on_player_controller_shoot_weapon"]
-[connection signal="projectile_info" from="CameraController/ItemRotation/ItemController" to="." method="_on_weapon_projectile_info"]
 [connection signal="state_physics_processing" from="StateChart/Root/Riding/Level" to="StateMachine/RidingState/LevelState" method="_on_level_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Riding/Train" to="StateMachine/RidingState/TrainState" method="_on_train_state_physics_processing"]
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded" to="StateMachine/MovementState/GroundedState" method="_on_grounded_state_physics_processing"]

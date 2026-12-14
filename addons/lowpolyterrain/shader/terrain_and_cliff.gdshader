@@ -11,12 +11,12 @@ shader_type spatial;
 
   Key Pipelines:
   1. Flat Pass:  Utilizes a 2D texture layer with quantized color posterization
-                 (color_steps) to achieve a stylized low-poly gradient layout.
+				 (color_steps) to achieve a stylized low-poly gradient layout.
   2. Cliff Pass: Generates a fully procedural 3D Voronoi edge-network to render
-                 organic stone cracks, dynamic highlights, and depth gradients.
-                 Enhanced via Triplanar Projection to eliminate vertical stretching.
+				 organic stone cracks, dynamic highlights, and depth gradients.
+				 Enhanced via Triplanar Projection to eliminate vertical stretching.
   3. Blending:   Uses a directional dot-product threshold. Setting softness to 
-                 0.0 forces hard face snaps perfect for flat-shaded aesthetics.
+				 0.0 forces hard face snaps perfect for flat-shaded aesthetics.
 ================================================================================
 */
 
@@ -134,16 +134,16 @@ void fragment() {
 	
 	// Sample offset passes for normal gradient depth generation
 	float noise_x_offset = get_triplanar_voronoi(noise_coords.zyx + vec3(delta, 0.0, 0.0) * damage_scale * crack_stretch) * triplanar_weights.x +
-	                       get_triplanar_voronoi(noise_coords.xzx + vec3(delta, 0.0, 0.0) * damage_scale * crack_stretch) * triplanar_weights.y +
-	                       get_triplanar_voronoi(noise_coords.xyz + vec3(delta, 0.0, 0.0) * damage_scale * crack_stretch) * triplanar_weights.z;
+						   get_triplanar_voronoi(noise_coords.xzx + vec3(delta, 0.0, 0.0) * damage_scale * crack_stretch) * triplanar_weights.y +
+						   get_triplanar_voronoi(noise_coords.xyz + vec3(delta, 0.0, 0.0) * damage_scale * crack_stretch) * triplanar_weights.z;
 	
 	float noise_y_offset = get_triplanar_voronoi(noise_coords.zyx + vec3(0.0, delta, 0.0) * damage_scale * crack_stretch) * triplanar_weights.x +
-	                       get_triplanar_voronoi(noise_coords.xzx + vec3(0.0, delta, 0.0) * damage_scale * crack_stretch) * triplanar_weights.y +
-	                       get_triplanar_voronoi(noise_coords.xyz + vec3(0.0, delta, 0.0) * damage_scale * crack_stretch) * triplanar_weights.z;
+						   get_triplanar_voronoi(noise_coords.xzx + vec3(0.0, delta, 0.0) * damage_scale * crack_stretch) * triplanar_weights.y +
+						   get_triplanar_voronoi(noise_coords.xyz + vec3(0.0, delta, 0.0) * damage_scale * crack_stretch) * triplanar_weights.z;
 	
 	float noise_z_offset = get_triplanar_voronoi(noise_coords.zyx + vec3(0.0, 0.0, delta) * damage_scale * crack_stretch) * triplanar_weights.x +
-	                       get_triplanar_voronoi(noise_coords.xzx + vec3(0.0, 0.0, delta) * damage_scale * crack_stretch) * triplanar_weights.y +
-	                       get_triplanar_voronoi(noise_coords.xyz + vec3(0.0, 0.0, delta) * damage_scale * crack_stretch) * triplanar_weights.z;
+						   get_triplanar_voronoi(noise_coords.xzx + vec3(0.0, 0.0, delta) * damage_scale * crack_stretch) * triplanar_weights.y +
+						   get_triplanar_voronoi(noise_coords.xyz + vec3(0.0, 0.0, delta) * damage_scale * crack_stretch) * triplanar_weights.z;
 	
 	// Apply edge filtering and masking
 	float pixel_filter = fwidth(noise_center);

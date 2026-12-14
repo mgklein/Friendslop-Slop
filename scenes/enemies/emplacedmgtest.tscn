@@ -36,6 +36,5 @@ replication_config = SubResource("SceneReplicationConfig_8epgy")
 public_visibility = false
 
 [connection signal="shoot_weapon_main" from="." to="Weapon" method="_on_simple_enemy_shoot_weapon_main"]
-[connection signal="projectile_info" from="Weapon" to="." method="_on_weapon_projectile_info"]
 [connection signal="timeout" from="Timer" to="." method="_on_shoot_timer_timeout"]
 [connection signal="body_entered" from="detectionarea" to="." method="_on_detectionarea_body_entered"]

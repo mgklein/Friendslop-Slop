@@ -7,7 +7,8 @@ const DEFAULT_HEIGHT: float = 1.5
 @export var debug : bool = false
 @export_category("References")
 @export var player_controller : PlayerController
-@export var component_mouse_capture : MouseCaptureComponent
+@export_category("Components")
+@export var components: Array[BaseComponent]
 #@export var head: MeshInstance3D
 @export_category("Camera Settings")
 @export_group("Camera Tilt")
@@ -21,10 +22,38 @@ var _rotation : Vector3
 var _lock_camera: bool = false
 
 
+func _ready() -> void:
+	_bind_components()
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_update_components(delta)
 	if not _lock_camera:
-		update_camera_rotation(component_mouse_capture.consume_mouse_input())
+		update_camera_rotation(get_component(MouseCaptureComponent).consume_mouse_input())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_multiplayer_authority():
+		return
+	get_component(MouseCaptureComponent).handle_mouse_input(event)
+
+
+func _update_components(delta):
+	for comp: BaseComponent in components:
+		comp.update(delta)
+
+
+func _bind_components():
+	for comp: BaseComponent in components:
+		comp.bind(self)
+
+
+func get_component(request: Object):
+	for comp: BaseComponent in components:
+		if is_instance_of(comp,request):
+			return comp
+	return null
 
 
 func update_camera_rotation(input: Vector2) -> void: # This will also update a weapon handler node to ensure the weapon is matching what is going on with the viewport

@@ -40,7 +40,7 @@ var state_downed : bool = false
 @onready var sound_hit: AudioStreamPlayer = %SoundHit
 @onready var sound_ping: AudioStreamPlayer = %SoundPing
 
-signal shoot_weapon
+#signal shoot_weapon
 
 var immobile := false
 
@@ -80,14 +80,14 @@ func _process(delta: float) -> void:
 	
 	_update_components(delta)
 	
-	if Input.is_action_just_pressed("shoot"):
-		shoot()
-		var players = get_tree().get_nodes_in_group("Players")
-		for i in len(players):
-			if debug:
-				print("Player rot:",players[i].global_rotation_degrees)
-				print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
-				print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
+	#if Input.is_action_just_pressed("shoot"):
+	#	shoot()
+	#	var players = get_tree().get_nodes_in_group("Players")
+	#	for i in len(players):
+	#		if debug:
+	#			print("Player rot:",players[i].global_rotation_degrees)
+	#			print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
+	#			print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
 	
 	if Input.is_action_just_pressed("interact") and interaction_raycast.is_colliding():
 		var collider = interaction_raycast.get_collider()
@@ -184,8 +184,8 @@ func jump() -> void:
 	velocity.y += jump_velocity
 
 
-func shoot():
-	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
+#func shoot():
+#	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
 
 @rpc("any_peer","call_local") # Can receive damage call from only server projectile handler
 func take_damage(damage, source):
