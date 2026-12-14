@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://debl1bn24jspm"
-path.s3tc="res://.godot/imported/Base Character-rigged_CharacterTexture.png-448d0f9c89ad6a36042b1512e8eab183.s3tc.ctex"
+uid="uid://dumnqi3l2g27s"
+path.s3tc="res://.godot/imported/Base Character-animation-try 2_Character texture.png-bd8da2ef1d90a74dcbf9aab82f87b4f8.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "b7b075075bef88ae150be132e99f30fb"
+"md5": "46c73ba89ce8d03b9beaaf1d39b6de25"
 }
 
 [deps]
 
-source_file="res://assets/CharacterModels/Base Character-rigged_CharacterTexture.png"
-dest_files=["res://.godot/imported/Base Character-rigged_CharacterTexture.png-448d0f9c89ad6a36042b1512e8eab183.s3tc.ctex"]
+source_file="res://assets/CharacterModels/Base Character-animation-try 2_Character texture.png"
+dest_files=["res://.godot/imported/Base Character-animation-try 2_Character texture.png-bd8da2ef1d90a74dcbf9aab82f87b4f8.s3tc.ctex"]
 
 [params]
 

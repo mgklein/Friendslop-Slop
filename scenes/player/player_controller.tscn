@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://b6nacy4ip4iid" path="res://scenes/player/no_item_state.gd" id="27_rm031"]
 [ext_resource type="Script" uid="uid://cmdm1rb8msq7h" path="res://scenes/player/item_1_state.gd" id="28_w8fo0"]
 [ext_resource type="Script" uid="uid://cmc8a4sm0hnau" path="res://scenes/player/item_2_state.gd" id="29_4e2q6"]
+[ext_resource type="PackedScene" uid="uid://cr0383r8ia625" path="res://scenes/player/base_character_animation_try_2.tscn" id="30_w8fo0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
 radius = 0.1
@@ -116,11 +117,12 @@ shape = SubResource("CapsuleShape3D_bhunq")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=27021968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_bhunq")
 
 [node name="CameraController" type="Node3D" parent="." unique_id=1036590572 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.12817559)
 script = ExtResource("4_5afdu")
 player_controller = NodePath("..")
 component_mouse_capture = NodePath("../Components/MouseCapture")
@@ -128,10 +130,12 @@ component_mouse_capture = NodePath("../Components/MouseCapture")
 [node name="Head" type="MeshInstance3D" parent="CameraController" unique_id=727940332]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.47993433)
+visible = false
 mesh = SubResource("CylinderMesh_3nb03")
 
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=1528974035]
 unique_name_in_owner = true
+near = 0.15
 script = ExtResource("5_3nb03")
 
 [node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=2064760187]
@@ -402,6 +406,8 @@ script = ExtResource("28_w8fo0")
 
 [node name="Item2State" type="Node" parent="StateMachine/InventoryState" unique_id=747519822]
 script = ExtResource("29_4e2q6")
+
+[node name="Base Character-animation-try 2" parent="." unique_id=1963400643 instance=ExtResource("30_w8fo0")]
 
 [connection signal="shoot_weapon" from="." to="CameraController/ItemRotation/ItemController" method="_on_player_controller_shoot_weapon"]
 [connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
