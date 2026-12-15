@@ -23,6 +23,8 @@ var _lock_camera: bool = false
 
 
 func _ready() -> void:
+	for i in components.size():
+		components[i] = components[i].duplicate(true)
 	_bind_components()
 
 

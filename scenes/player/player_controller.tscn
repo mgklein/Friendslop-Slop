@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://d1w5ccem33kle"]
 
 [ext_resource type="Script" uid="uid://bbc1yja4ac31j" path="res://scenes/player/player_controller.gd" id="1_5tt2p"]
+[ext_resource type="Script" uid="uid://bonvjlf2ny5v4" path="res://scenes/player/components/health_component.gd" id="2_5afdu"]
 [ext_resource type="PackedScene" uid="uid://bcwkugn6v3oy7" path="res://addons/godot_state_charts/utilities/state_chart_debugger.tscn" id="2_oal2v"]
 [ext_resource type="Script" uid="uid://457tyhawinwo" path="res://scenes/player/components/base_component.gd" id="2_rm031"]
+[ext_resource type="Script" uid="uid://dodv4hg6lrtxw" path="res://scenes/player/components/mouse_capture.gd" id="3_m7hbg"]
 [ext_resource type="AudioStream" uid="uid://dnsphhrdcqrkb" path="res://assets/audio/assets_sound_click.mp3" id="4_2k8ub"]
 [ext_resource type="Script" uid="uid://chbm42o8bh5v8" path="res://scenes/player/camera_controller.gd" id="4_5afdu"]
 [ext_resource type="Script" uid="uid://wwnbqyp0v37h" path="res://scenes/player/camera_effects.gd" id="5_3nb03"]
@@ -30,6 +32,10 @@
 [ext_resource type="Script" uid="uid://cmdm1rb8msq7h" path="res://scenes/player/components/states/item_1_state.gd" id="28_w8fo0"]
 [ext_resource type="Script" uid="uid://cmc8a4sm0hnau" path="res://scenes/player/components/states/item_2_state.gd" id="29_4e2q6"]
 
+[sub_resource type="Resource" id="Resource_4e2q6"]
+script = ExtResource("2_5afdu")
+metadata/_custom_type_script = "uid://bonvjlf2ny5v4"
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_riqys"]
 radius = 0.1
 
@@ -44,12 +50,16 @@ height = 1.0
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
 radius = 0.1
 
+[sub_resource type="Resource" id="Resource_w8fo0"]
+script = ExtResource("3_m7hbg")
+metadata/_custom_type_script = "uid://dodv4hg6lrtxw"
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_3nb03"]
 top_radius = 0.3
 bottom_radius = 0.1
 height = 1.0
 
-[sub_resource type="Resource" id="Resource_w8fo0"]
+[sub_resource type="Resource" id="Resource_alino"]
 script = ExtResource("10_4e2q6")
 metadata/_custom_type_script = "uid://p3lb7vrl1h0i"
 
@@ -78,6 +88,7 @@ corner_radius_bottom_left = 5
 collision_layer = 9
 collision_mask = 3
 script = ExtResource("1_5tt2p")
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_4e2q6")])
 state_chart = NodePath("StateChart")
 standing_collision = NodePath("StandingCollision")
 crouching_collision = NodePath("CrouchingCollision")
@@ -118,6 +129,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 script = ExtResource("4_5afdu")
 player_controller = NodePath("..")
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_w8fo0")])
 
 [node name="Head" type="MeshInstance3D" parent="CameraController" unique_id=727940332]
 unique_name_in_owner = true
@@ -137,7 +149,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21956436, -0.032565594, 0)
 
 [node name="ItemController" parent="CameraController/ItemRotation" unique_id=207957914 node_paths=PackedStringArray("camera", "player_node") instance=ExtResource("23_aoka8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009830967, -0.109024286, -0.51231146)
-components = Array[ExtResource("2_rm031")]([SubResource("Resource_w8fo0")])
+components = Array[ExtResource("2_rm031")]([SubResource("Resource_alino")])
 camera = NodePath("../../Camera3D")
 player_node = NodePath("../../..")
 

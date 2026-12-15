@@ -34,7 +34,10 @@ func update(_delta: float):
 
 
 func shoot_weapon():#Function to shoot the weapon
+	#weapon_component_play_shoot_animation.emit()
 	if actor.current_item is not Weapon:
+		#print(actor.multiplayer.get_unique_id())
+		#print(actor.current_item)
 		return
 	if !actor.current_item.shootable:
 		return

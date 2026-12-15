@@ -24,6 +24,8 @@ signal item_controller_play_animation_controller
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	for i in components.size():
+		components[i] = components[i].duplicate(true)
 	_bind_components()
 	get_component(WeaponComponent).weapon_component_play_shoot_animation.connect(_on_weapon_component_shoot_animation)
 	item_controller_play_animation_controller.connect(get_component(WeaponComponent)._on_item_controller_play_shoot_animation)
@@ -43,6 +45,7 @@ func _ready():
 
 func _process(delta: float) -> void:
 	_update_components(delta)
+	#print(current_item)
 
 
 func _update_components(delta):
@@ -80,7 +83,8 @@ func load_item(item_key: int): #function to initialize the weapon. Call this whe
 		weapon_comp.animation_player = item_model.get_child(num_childs-2) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
 	if item_model.get_child(num_childs-1) is AudioStreamPlayer3D:
 		weapon_comp.audio_player = item_model.get_child(num_childs-1) # Selects the last node as the audioplayer
-
+	#print(multiplayer.get_unique_id())
+	#print(current_item)
 
 @rpc("any_peer","call_local")
 func unload_item():
