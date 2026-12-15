@@ -12,22 +12,25 @@ var audio_player: AudioStreamPlayer3D
 var barrel_ray: RayCast3D
 
 signal projectile_info
+signal weapon_component_play_shoot_animation
+
 
 func bind(owner: Node):
 	super.bind(owner)
 
 
 func update(_delta: float):
-	if not actor.is_multiplayer_authority():
-		return
-	if Input.is_action_just_pressed("shoot"):
-		shoot_weapon()
-		var players = actor.get_tree().get_nodes_in_group("Players")
-		for i in len(players):
-			if debug:
-				print("Player rot:",players[i].global_rotation_degrees)
-				print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
-				print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
+	pass
+	#if not actor.is_multiplayer_authority():
+	#	return
+	#if Input.is_action_just_pressed("shoot"):
+	#	shoot_weapon()
+	#	var players = actor.get_tree().get_nodes_in_group("Players")
+	#	for i in len(players):
+	#		if debug:
+	#			print("Player rot:",players[i].global_rotation_degrees)
+	#			print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
+	#			print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
 
 
 func shoot_weapon():#Function to shoot the weapon
@@ -38,7 +41,7 @@ func shoot_weapon():#Function to shoot the weapon
 	var dir = get_shoot_direction()
 	projectile_info.emit(barrel_ray.global_position, dir, actor.current_item.projectile_speed, actor.current_item.name) #send signal back to playercontroller with information on the projectile
 	if animation_player != null and audio_player != null:
-		play_shoot_animation.rpc()
+		weapon_component_play_shoot_animation.emit()
 
 
 func get_shoot_direction(): #Function to determine correct direction to fire projectile. TO DO change this function to just take the raycast from the gun but this requires the gun moving with camera.
@@ -56,10 +59,10 @@ func get_shoot_direction(): #Function to determine correct direction to fire pro
 		return shoot_direction
 
 
-@rpc("any_peer","call_local")
-func play_shoot_animation():
-	animation_player.play("shoot")
-	audio_player.play()
+#@rpc("any_peer","call_local")
+#func play_shoot_animation():
+#	animation_player.play("shoot")
+#	audio_player.play()
 
 
 func add_dispersion():
@@ -70,3 +73,12 @@ func _on_simple_enemy_shoot_weapon_main(target):
 	shoot_direction = (target.global_position + Vector3(0,1,0) - actor.global_position).normalized() # Likely should be moved into the get_shoot_direction function
 	add_dispersion()
 	shoot_weapon()
+
+
+func _on_player_shoot_weapon():
+	shoot_weapon()
+
+
+func _on_item_controller_play_shoot_animation():
+	animation_player.play("shoot")
+	audio_player.play()

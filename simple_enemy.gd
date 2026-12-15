@@ -38,6 +38,8 @@ func _ready() -> void:
 	get_component(HealthComponent).died.connect(_on_died)
 	nav_agent.velocity_computed.connect(_on_velocity_computed)
 	weapon_node.load_item(1)
+	shoot_weapon_main.connect(weapon_node.get_component(WeaponComponent)._on_simple_enemy_shoot_weapon_main)
+	weapon_node.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
 
 func _physics_process(delta: float) -> void:
 	# Apply gravity

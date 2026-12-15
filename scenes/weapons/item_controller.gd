@@ -1,4 +1,4 @@
-@tool
+#@tool
 class_name ItemController
 extends Node3D
 #Handles all weapon interaction for the individual player or parent
@@ -20,10 +20,13 @@ var item2: Holdable
 
 var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null, 3:preload("res://assets/weapons/gunemplacement/gunemplacement_mg_test.tres")}
 
+signal item_controller_play_animation_controller
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	_bind_components()
+	get_component(WeaponComponent).weapon_component_play_shoot_animation.connect(_on_weapon_component_shoot_animation)
+	item_controller_play_animation_controller.connect(get_component(WeaponComponent)._on_item_controller_play_shoot_animation)
 	if player_node == null:
 		return
 	if player_node.is_in_group("Players"):
@@ -91,3 +94,12 @@ func unload_item():
 
 #func _on_player_controller_shoot_weapon(): #From playercontroller script upon shoot button
 #	shoot_weapon()
+
+
+func _on_weapon_component_shoot_animation():
+	play_shoot_animation.rpc()
+
+
+@rpc("any_peer", "call_local")
+func play_shoot_animation():
+	item_controller_play_animation_controller.emit()

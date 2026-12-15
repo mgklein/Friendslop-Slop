@@ -40,7 +40,7 @@ var state_downed : bool = false
 @onready var sound_hit: AudioStreamPlayer = %SoundHit
 @onready var sound_ping: AudioStreamPlayer = %SoundPing
 
-#signal shoot_weapon
+signal shoot_weapon
 
 var immobile := false
 
@@ -55,8 +55,10 @@ func _ready() -> void:
 	hit_marker.hide()
 	
 	_bind_components()
+	#await get_tree().process_frame
 	get_component(HealthComponent).died.connect(_on_health_component_died)
-
+	shoot_weapon.connect(item_controller.get_component(WeaponComponent)._on_player_shoot_weapon)
+	item_controller.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
 	if not is_multiplayer_authority():
 		set_process(false)
 		set_physics_process(false)
@@ -80,14 +82,14 @@ func _process(delta: float) -> void:
 	
 	_update_components(delta)
 	
-	#if Input.is_action_just_pressed("shoot"):
-	#	shoot()
-	#	var players = get_tree().get_nodes_in_group("Players")
-	#	for i in len(players):
-	#		if debug:
-	#			print("Player rot:",players[i].global_rotation_degrees)
-	#			print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
-	#			print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
+	if Input.is_action_just_pressed("shoot"):
+		shoot_weapon.emit()
+		var players = get_tree().get_nodes_in_group("Players")
+		for i in len(players):
+			if debug:
+				print("Player rot:",players[i].global_rotation_degrees)
+				print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
+				print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
 	
 	if Input.is_action_just_pressed("interact") and interaction_raycast.is_colliding():
 		var collider = interaction_raycast.get_collider()
