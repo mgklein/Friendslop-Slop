@@ -54,6 +54,8 @@ func _ready() -> void:
 	nameplate.text = name
 	hit_marker.hide()
 	
+	for i in components.size():
+		components[i] = components[i].duplicate(true)
 	_bind_components()
 	#await get_tree().process_frame
 	get_component(HealthComponent).died.connect(_on_health_component_died)
