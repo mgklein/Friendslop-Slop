@@ -9,7 +9,7 @@ var direction := -1
 var moving := 0
 #var max_speed = 0 # Will eventually move all these parameters from level to here
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	update_train_direction.connect(_on_update_train_direction)
 	update_train_moving.connect(_on_update_train_moving)

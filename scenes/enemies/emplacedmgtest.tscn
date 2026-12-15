@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://0sci5x5358wk" path="res://scenes/enemies/emplacedmgtest.gd" id="1_8epgy"]
 [ext_resource type="PackedScene" uid="uid://dqj1qp7f6n06n" path="res://scenes/weapons/weapon.tscn" id="2_x85sf"]
+[ext_resource type="Script" uid="uid://457tyhawinwo" path="res://scenes/player/components/base_component.gd" id="3_g6yje"]
+[ext_resource type="Script" uid="uid://p3lb7vrl1h0i" path="res://scenes/player/components/weapon_component.gd" id="4_44jm6"]
+
+[sub_resource type="Resource" id="Resource_xolka"]
+script = ExtResource("4_44jm6")
+metadata/_custom_type_script = "uid://p3lb7vrl1h0i"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_pitpm"]
 radius = 63.227
@@ -21,6 +27,7 @@ multiplayer_sync_node = NodePath("MultiplayerSynchronizer")
 weapon_node = NodePath("Weapon")
 
 [node name="Weapon" parent="." unique_id=207957914 instance=ExtResource("2_x85sf")]
+components = Array[ExtResource("3_g6yje")]([SubResource("Resource_xolka")])
 
 [node name="Timer" type="Timer" parent="." unique_id=748721301]
 wait_time = 0.5
@@ -36,6 +43,5 @@ replication_config = SubResource("SceneReplicationConfig_8epgy")
 public_visibility = false
 
 [connection signal="shoot_weapon_main" from="." to="Weapon" method="_on_simple_enemy_shoot_weapon_main"]
-[connection signal="projectile_info" from="Weapon" to="." method="_on_weapon_projectile_info"]
 [connection signal="timeout" from="Timer" to="." method="_on_shoot_timer_timeout"]
 [connection signal="body_entered" from="detectionarea" to="." method="_on_detectionarea_body_entered"]

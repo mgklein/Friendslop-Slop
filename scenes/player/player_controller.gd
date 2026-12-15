@@ -3,6 +3,8 @@ extends CharacterBody3D
 
 
 @export var debug: bool = false
+@export_category("Components")
+@export var components: Array[BaseComponent]
 @export_category("References")
 @export var state_chart: StateChart
 @export var standing_collision: CollisionShape3D
@@ -10,7 +12,6 @@ extends CharacterBody3D
 @export var crouch_check: ShapeCast3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
-@export var health_comp: HealthComponent
 @export var item_controller: ItemController
 @export_category("Movement Settings")
 @export_group("Easing")
@@ -53,6 +54,11 @@ func _ready() -> void:
 	nameplate.text = name
 	hit_marker.hide()
 	
+	_bind_components()
+	#await get_tree().process_frame
+	get_component(HealthComponent).died.connect(_on_health_component_died)
+	shoot_weapon.connect(item_controller.get_component(WeaponComponent)._on_player_shoot_weapon)
+	item_controller.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
 	if not is_multiplayer_authority():
 		set_process(false)
 		set_physics_process(false)
@@ -70,12 +76,14 @@ func _ready() -> void:
 	platform_on_leave = CharacterBody3D.PLATFORM_ON_LEAVE_ADD_VELOCITY
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if immobile:
 		return
 	
+	_update_components(delta)
+	
 	if Input.is_action_just_pressed("shoot"):
-		shoot()
+		shoot_weapon.emit()
 		var players = get_tree().get_nodes_in_group("Players")
 		for i in len(players):
 			if debug:
@@ -132,6 +140,23 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
+func _update_components(delta):
+	for comp: BaseComponent in components:
+		comp.update(delta)
+
+
+func _bind_components():
+	for comp: BaseComponent in components:
+		comp.bind(self)
+
+
+func get_component(request: Object):
+	for comp: BaseComponent in components:
+		if is_instance_of(comp,request):
+			return comp
+	return null
+
+
 func update_rotation(rotation_input) -> void:
 	rotate_y(rotation_input)
 	#global_transform.basis = Basis.from_euler(rotation_input)
@@ -161,12 +186,12 @@ func jump() -> void:
 	velocity.y += jump_velocity
 
 
-func shoot():
-	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
+#func shoot():
+#	shoot_weapon.emit() #upon shoot button press, send signal to weapon child node
 
 @rpc("any_peer","call_local") # Can receive damage call from only server projectile handler
 func take_damage(damage, source):
-	health_comp.take_damage(damage)
+	get_component(HealthComponent).take_damage(damage)
 
 @rpc("any_peer", "call_local")
 func register_hit(is_dead = false):#commenting this function out. Currently just returning
@@ -193,7 +218,7 @@ func sync_train_moving():
 @rpc("any_peer", "call_local", "reliable")
 func revived():
 	if immobile:
-		health_comp.heal(10)
+		get_component(HealthComponent).heal(10)
 		immobile = false
 		print(str(multiplayer.get_unique_id()) + " is no longer immobile")
 

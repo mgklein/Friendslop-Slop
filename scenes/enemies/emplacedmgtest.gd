@@ -5,7 +5,7 @@ extends Node3D
 
 @export_category("Misc References")
 @export var state_chart: StateChart
-@export var health_component: HealthComponent
+#@export var health_component: HealthComponent
 @export var multiplayer_sync_node: MultiplayerSynchronizer
 @export var weapon_node: ItemController
 
@@ -15,6 +15,8 @@ signal shoot_weapon_main
 func _ready():
 	target = get_tree().get_first_node_in_group("Train")
 	weapon_node.load_item(3)
+	shoot_weapon_main.connect(weapon_node.get_component(WeaponComponent)._on_simple_enemy_shoot_weapon_main)
+	weapon_node.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
 
 func _process(_delta):
 	if target == null:
