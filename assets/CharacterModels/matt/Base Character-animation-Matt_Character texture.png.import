@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bduovlwe678k"
-path.s3tc="res://.godot/imported/Base Character-rigged_Character texture.png-acedf6a2cd733e69d4540b7d8708113e.s3tc.ctex"
+uid="uid://dlqd2gb0n4tqn"
+path.s3tc="res://.godot/imported/Base Character-animation-Matt_Character texture.png-84c121ff6245b789a57e3d6db91f1719.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -14,13 +14,14 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/CharacterModels/Base Character-rigged_Character texture.png"
-dest_files=["res://.godot/imported/Base Character-rigged_Character texture.png-acedf6a2cd733e69d4540b7d8708113e.s3tc.ctex"]
+source_file="res://assets/CharacterModels/matt/Base Character-animation-Matt_Character texture.png"
+dest_files=["res://.godot/imported/Base Character-animation-Matt_Character texture.png-84c121ff6245b789a57e3d6db91f1719.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
