@@ -13,6 +13,11 @@ extends CharacterBody3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
 @export var item_controller: ItemController
+@export var player_model: Node3D
+@export var right_hand_IK: TwoBoneIK3D
+@export var left_hand_IK: TwoBoneIK3D
+@export var right_hand_transform: CopyTransformModifier3D
+@export var left_hand_transform: CopyTransformModifier3D
 @export_category("Movement Settings")
 @export_group("Easing")
 @export var acceleration: float = 0.2
@@ -61,6 +66,7 @@ func _ready() -> void:
 	get_component(HealthComponent).died.connect(_on_health_component_died)
 	shoot_weapon.connect(item_controller.get_component(WeaponComponent)._on_player_shoot_weapon)
 	item_controller.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
+	item_controller.hand_markers.connect(_update_hand_markers)
 	if not is_multiplayer_authority():
 		set_process(false)
 		set_physics_process(false)
@@ -231,3 +237,11 @@ func _on_weapon_projectile_info(projectile_position,projectile_rotation,projecti
 func _on_health_component_died():
 	immobile = true
 	print(str(multiplayer.get_unique_id()) + " is immobile")
+
+func _update_hand_markers(right,left):
+	var right_path = right.get_path()
+	var left_path = left.get_path()
+	right_hand_IK.set_target_node(0,right_path)
+	left_hand_IK.set_target_node(0,left_path)
+	right_hand_transform.set_reference_node(0,right_path)
+	left_hand_transform.set_reference_node(0,left_path)

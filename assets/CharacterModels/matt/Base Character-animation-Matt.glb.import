@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/Base Character-animation-Matt.glb-b7ea964d214
 
 [params]
 
-nodes/root_type="AnimatableBody3D"
+nodes/root_type="Node3D"
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Weapons" format=3 uid="uid://dbdq1fum4tksn"]
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://dbdq1fum4tksn"]
 
 [ext_resource type="Texture2D" uid="uid://8afw475uhdd7" path="res://assets/textures/AK icon.PNG" id="1_32wxb"]
 [ext_resource type="PackedScene" uid="uid://fybawbkemhyf" path="res://scenes/weapons/ak_weapon.tscn" id="1_ktrwl"]
@@ -11,6 +11,7 @@ shootable = true
 projectile_speed = 100
 projectile_scene = ExtResource("2_bd6hg")
 name = &"AK"
+position = Vector3(0, 0, 0.25)
 rotation = Vector3(0, 180, 0)
 mesh = ExtResource("1_ktrwl")
 icon = ExtResource("1_32wxb")
