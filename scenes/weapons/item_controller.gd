@@ -75,16 +75,18 @@ func load_item(item_key: int): #function to initialize the weapon. Call this whe
 	add_child(item_model,true)
 	item_model.position = current_item.position
 	item_model.rotation_degrees = current_item.rotation
-	var num_childs = item_model.get_child_count()
 	var weapon_comp = get_component(WeaponComponent)
-	if item_model.get_child(num_childs-3) is RayCast3D:
-		weapon_comp.barrel_ray = item_model.get_child(num_childs-3) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
-	if item_model.get_child(num_childs-2) is AnimationPlayer:
-		weapon_comp.animation_player = item_model.get_child(num_childs-2) # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
-	if item_model.get_child(num_childs-1) is AudioStreamPlayer3D:
-		weapon_comp.audio_player = item_model.get_child(num_childs-1) # Selects the last node as the audioplayer
-	#print(multiplayer.get_unique_id())
-	#print(current_item)
+	for i in item_model.get_children():
+		if i is RayCast3D:
+			weapon_comp.barrel_ray = i # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+		if i is AnimationPlayer:
+			weapon_comp.animation_player = i # Selects the last node as the animationplayer. Ensure the animation player is placed as the last node in the weapon model scene. Also ensure that the animation is named "shoot"
+		if i is AudioStreamPlayer3D:
+			weapon_comp.audio_player = i # Selects the last node as the audioplayer
+		if i is Marker3D and i.name == "righthandmarker":
+			weapon_comp.righthandmarker = i
+		if i is Marker3D and i.name == "lefthandmarker":
+			weapon_comp.lefthandmarker = i
 
 @rpc("any_peer","call_local")
 func unload_item():
