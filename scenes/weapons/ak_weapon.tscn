@@ -78,10 +78,10 @@ modulate = Color(1, 1, 1, 0)
 texture = ExtResource("2_ove1p")
 
 [node name="lefthandmarker" type="Marker3D" parent="." index="8" unique_id=1466797166]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022334158, 0.3799475)
+transform = Transform3D(-0.13292034, -0.9903537, 0.039138887, 0.85753506, -0.13471477, -0.4964732, 0.49695662, -0.032428417, 0.86716926, 0, 0.022334158, 0.3799475)
 
 [node name="righthandmarker" type="Marker3D" parent="." index="9" unique_id=347400124]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06227243, -0.049828604, -0.15873946)
+transform = Transform3D(-0.87192935, 1.4901161e-08, -0.4896317, -0.48552755, 0.12920532, 0.8646207, 0.063263044, 0.99161786, -0.1126579, -0.06227243, -0.049828604, -0.15873946)
 
 [node name="RayCast3D" type="RayCast3D" parent="." index="10" unique_id=1128729186]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0.10486996, 1.3148156)

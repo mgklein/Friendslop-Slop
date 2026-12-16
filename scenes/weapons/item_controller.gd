@@ -21,6 +21,7 @@ var item2: Holdable
 var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null, 3:preload("res://assets/weapons/gunemplacement/gunemplacement_mg_test.tres")}
 
 signal item_controller_play_animation_controller
+signal hand_markers
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -87,6 +88,7 @@ func load_item(item_key: int): #function to initialize the weapon. Call this whe
 			weapon_comp.righthandmarker = i
 		if i is Marker3D and i.name == "lefthandmarker":
 			weapon_comp.lefthandmarker = i
+	hand_markers.emit(weapon_comp.righthandmarker,weapon_comp.lefthandmarker)
 
 @rpc("any_peer","call_local")
 func unload_item():
