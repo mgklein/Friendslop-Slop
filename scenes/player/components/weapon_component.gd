@@ -10,6 +10,8 @@ var shoot_direction : Vector3
 var animation_player: AnimationPlayer
 var audio_player: AudioStreamPlayer3D
 var barrel_ray: RayCast3D
+var lefthandmarker: Marker3D
+var righthandmarker: Marker3D
 
 signal projectile_info
 signal weapon_component_play_shoot_animation
