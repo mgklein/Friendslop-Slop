@@ -13,6 +13,7 @@ extends CharacterBody3D
 @export var interaction_raycast: RayCast3D
 @export var standing_raycast: RayCast3D
 @export var item_controller: ItemController
+@export var player_animation_tree: AnimationTree
 @export var player_model: Node3D
 @export var right_hand_IK: TwoBoneIK3D
 @export var left_hand_IK: TwoBoneIK3D

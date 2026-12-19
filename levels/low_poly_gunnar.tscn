@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bt4yddrj6enen"]
 
-[ext_resource type="Script" uid="uid://c848uwmarhitm" path="res://levels/low_poly_gunnar.gd" id="1_xba75"]
+[ext_resource type="Script" uid="uid://t4an6ynhkdye" path="res://levels/low_poly.gd" id="1_xba75"]
 [ext_resource type="Script" uid="uid://dxq4p56omxx80" path="res://addons/lowpolyterrain/LowPolyTerrainManager.gd" id="2_2f074"]
 [ext_resource type="Shader" uid="uid://cl65drnmf1l2e" path="res://addons/lowpolyterrain/shader/terrain_and_cliff.gdshader" id="3_hv85l"]
 [ext_resource type="Texture2D" uid="uid://dhrhvk418ypfb" path="res://assets/textures/grass_texture.jpg" id="4_emjyo"]
@@ -19244,3 +19244,15 @@ number_enemies_spawn = 1
 [node name="EnemySpawner2" parent="." unique_id=1377423616 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.404675, 11.422432, -93.43161)
 number_enemies_spawn = 10
+
+[node name="EnemySpawner3" parent="." unique_id=140153600 instance=ExtResource("11_xba75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.885376, 12.687205, -55.765434)
+number_enemies_spawn = 5
+
+[node name="EnemySpawner4" parent="." unique_id=1413024916 instance=ExtResource("11_xba75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.5773, 14.150469, 17.291716)
+number_enemies_spawn = 3
+
+[node name="EnemySpawner5" parent="." unique_id=1458338944 instance=ExtResource("11_xba75")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.72152, 11.424664, 101.69528)
+number_enemies_spawn = 3
