@@ -11,6 +11,7 @@
 [ext_resource type="ArrayMesh" uid="uid://dp7k8v8phxp2o" path="res://assets/nature/fir_psx.glb" id="9_mv7g1"]
 [ext_resource type="Script" uid="uid://cdd8igd1536ik" path="res://levels/foliage_trees.gd" id="10_qhqvi"]
 [ext_resource type="PackedScene" uid="uid://c0yoa2qxmqpnx" path="res://scenes/enemies/enemy_spawner.tscn" id="11_xba75"]
+[ext_resource type="PackedScene" uid="uid://ba81yqucqva8b" path="res://scenes/trains/trainplatformcar.tscn" id="12_2f074"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1esiv"]
 
@@ -19256,3 +19257,6 @@ number_enemies_spawn = 3
 [node name="EnemySpawner5" parent="." unique_id=1458338944 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.72152, 11.424664, 101.69528)
 number_enemies_spawn = 3
+
+[node name="trainplatformcar" parent="." unique_id=1580889518 instance=ExtResource("12_2f074")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.72775, 4.8032284, -46.888935)
