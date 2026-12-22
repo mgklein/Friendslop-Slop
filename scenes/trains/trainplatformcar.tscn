@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ba81yqucqva8b"]
+
+[ext_resource type="PackedScene" uid="uid://cite82j7c3r48" path="res://assets/trains/PlatformCar/trainplatformcar.glb" id="1_qhx57"]
+
+[node name="trainplatformcar" unique_id=1580889518 instance=ExtResource("1_qhx57")]
