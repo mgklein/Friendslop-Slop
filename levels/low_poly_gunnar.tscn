@@ -5271,6 +5271,8 @@ polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Arr
 geometry_source_geometry_mode = 1
 geometry_source_group_name = &"Wall"
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2f074"]
+
 [node name="LowPolyWorld" type="Node3D" unique_id=1727322347 node_paths=PackedStringArray("spawn_marker")]
 script = ExtResource("1_xba75")
 spawn_marker = NodePath("Marker3D")
@@ -19149,7 +19151,7 @@ curve = SubResource("Curve3D_020el")
 [node name="trainengine-test" parent="Track" unique_id=1845770554 instance=ExtResource("7_sj4ar")]
 transform = Transform3D(0.99994206, -1.9998397e-05, -0.0006829831, 2.1995542e-05, 0.9998273, 0.0029207105, 0.0006829982, -0.002920732, 0.9998272, -130.74228, 4.5015144, -76.39385)
 
-[node name="GunCar" parent="Track" unique_id=954259024 instance=ExtResource("8_hw4ih")]
+[node name="GunCar" parent="Track" unique_id=954259024 groups=["Train"] instance=ExtResource("8_hw4ih")]
 transform = Transform3D(-0.99970096, -2.1832939e-05, 0.022444557, 2.6591191e-05, 0.99999166, 0.0021570676, -0.0224445, 0.0021572048, -0.99970096, -130.57053, 4.5322204, -90.37274)
 
 [node name="Base" type="CSGPolygon3D" parent="Track" unique_id=1524883371]
@@ -19245,11 +19247,11 @@ number_enemies_spawn = 1
 
 [node name="EnemySpawner2" parent="." unique_id=1377423616 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.404675, 11.422432, -93.43161)
-number_enemies_spawn = 10
+number_enemies_spawn = 1
 
 [node name="EnemySpawner3" parent="." unique_id=140153600 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.885376, 12.687205, -55.765434)
-number_enemies_spawn = 5
+number_enemies_spawn = 1
 
 [node name="EnemySpawner4" parent="." unique_id=1413024916 instance=ExtResource("11_xba75")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.5773, 14.150469, 17.291716)
@@ -19264,3 +19266,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.72775, 4.8032284, -46.88
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1196502896]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.56731, 2.3346663, -69.3426)
+
+[node name="EndofTrack" type="Marker3D" parent="." unique_id=2146797517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.117134, 3.8700166, 109.55017)
+
+[node name="Area3D" type="Area3D" parent="EndofTrack" unique_id=1907975673]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EndofTrack/Area3D" unique_id=503243697]
+shape = SubResource("BoxShape3D_2f074")
+
+[connection signal="body_entered" from="EndofTrack/Area3D" to="." method="_on_endoftrack_body_entered"]

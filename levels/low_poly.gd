@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@export var train_speed: float = 5.0
+@export var train_speed: float = 25.0
 @export var acceleration: float = 2.0
 @export var deceleration: float = 3.0
 
@@ -58,3 +58,9 @@ func move_train(delta: float):
 		var total_length = track.curve.get_baked_length()
 		engine_progress.progress = clamp(engine_progress.progress + current_train_speed * delta, 20.0, total_length)
 		gun_car_progress.progress = engine_progress.progress - 14.0
+
+
+func _on_endoftrack_body_entered(body):
+	if body.is_in_group("Train"):
+		Global.game_controller.change_level_scene("uid://c7s6osegd8hbj")
+	pass # Replace with function body.
