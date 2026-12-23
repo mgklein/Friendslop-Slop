@@ -25,7 +25,7 @@ func _ready():
 		return
 
 
-func _process(delta):
+func _physics_process(delta):
 	if spawn_container == null:
 		return
 	if spawn_container.get_child_count() == 0:
@@ -83,7 +83,6 @@ func spawn_projectile(pos, dir, force,proj_name,node_name):
 	spawn_container.add_child(new_bullet, true)
 	new_bullet.global_position = pos
 	new_bullet.transform.basis = dir
-	new_bullet.get_child(2).body_entered.connect(on_projectile_collide.bind(new_bullet))
 	new_bullet.get_child(1).timeout.connect(on_projectile_timeout.bind(new_bullet))
 	if !projectile_array.has(new_bullet.name):
 		projectile_array.get_or_add(new_bullet.name,[new_bullet.global_position,new_bullet.global_transform.basis, proj_name])
@@ -91,32 +90,41 @@ func spawn_projectile(pos, dir, force,proj_name,node_name):
 
 
 func move_projectiles(delta):
+	var space_state = Global.level.get_world_3d().direct_space_state
 	for i in spawn_container.get_children():
+		var bullet_pos = i.global_position
+		var next_pos = bullet_pos + i.transform.basis * Vector3(0,0, proj_speed * delta)
+		var query = PhysicsRayQueryParameters3D.create(bullet_pos, next_pos)
+		var result = space_state.intersect_ray(query)
+		if result.size() > 0:
+			on_projectile_collide(result.get("collider"),i)
+		#print(result)
 		i.position += i.transform.basis * Vector3(0,0, proj_speed * delta)
-		projectile_array.set(i.name,[i.global_position,i.global_transform.basis, projectile_array.get(i.name)[2]])
+		if projectile_array.get(i.name):
+			projectile_array.set(i.name,[i.global_position,i.global_transform.basis, projectile_array.get(i.name)[2]])
 	# This will be used to move all projectiles in the scene. They likely will not be physics objects anymore. I don't think there's any need. This will replace the functions in shoot ball function
 	# This function will also be called in a for loop under the process function
 
 @rpc("authority","call_local")
-func on_projectile_collide(body,bullet): # Handles projectile collisions with bodies
+func on_projectile_collide(body,bullet_): # Handles projectile collisions with bodies
 	if body == null:
 		return
 	elif body.is_in_group("Enemies") and is_multiplayer_authority():
-		body.take_damage.rpc(1,multiplayer.get_unique_id()) # Sends take damage call to all peers to sync
-		projectile_array.erase(bullet.name)
-		bullet.queue_free()
+		body.take_damage.rpc(10,multiplayer.get_unique_id()) # Sends take damage call to all peers to sync
+		projectile_array.erase(bullet_.name)
+		bullet_.queue_free()
 	elif body.is_in_group("Train"):
-		projectile_array.erase(bullet.name)
-		bullet.queue_free()
+		projectile_array.erase(bullet_.name)
+		bullet_.queue_free()
 	elif body.is_in_group("Players") and is_multiplayer_authority():
 		body.take_damage.rpc(10,multiplayer.get_unique_id()) # Sends take damage call to all peers to sync
-		projectile_array.erase(bullet.name)
-		bullet.queue_free()
+		projectile_array.erase(bullet_.name)
+		bullet_.queue_free()
 	else:
-		projectile_array.erase(bullet.name)
-		bullet.queue_free()
+		projectile_array.erase(bullet_.name)
+		bullet_.queue_free()
 
-func on_projectile_timeout(bullet):
-	projectile_array.erase(bullet.name)
-	bullet.queue_free()
+func on_projectile_timeout(bullet_):
+	projectile_array.erase(bullet_.name)
+	bullet_.queue_free()
 	
