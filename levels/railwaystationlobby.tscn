@@ -50,4 +50,4 @@ collision_layer = 7
 size = Vector3(0.15429688, 1, 1)
 
 [connection signal="area_entered" from="CSGCylinder3D/Area3D" to="." method="_on_area_3d_area_entered"]
-[connection signal="body_entered" from="CSGCylinder3D/Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="CSGCylinder3D/Area3D" to="." method="_on_area_3d_area_entered"]
