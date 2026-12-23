@@ -5271,8 +5271,9 @@ polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Arr
 geometry_source_geometry_mode = 1
 geometry_source_group_name = &"Wall"
 
-[node name="LowPolyWorld" type="Node3D" unique_id=1727322347]
+[node name="LowPolyWorld" type="Node3D" unique_id=1727322347 node_paths=PackedStringArray("spawn_marker")]
 script = ExtResource("1_xba75")
+spawn_marker = NodePath("Marker3D")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1930717425]
 environment = SubResource("Environment_riqys")
@@ -19218,7 +19219,7 @@ unique_name_in_owner = true
 transform = Transform3D(0.99999994, 0, 0, 2.9802322e-08, 0.9999999, 0, 2.9802322e-08, 0, 0.9999999, 9.536743e-07, 0, -4.7683716e-07)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1027338863]
-_spawnable_scenes = PackedStringArray("uid://bho3wc4uv8v07", "uid://dlsk78b4aki17")
+_spawnable_scenes = PackedStringArray("uid://dlsk78b4aki17")
 spawn_path = NodePath("../SpawnContainer")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=969942321]
@@ -19260,3 +19261,6 @@ number_enemies_spawn = 3
 
 [node name="trainplatformcar" parent="." unique_id=1580889518 instance=ExtResource("12_2f074")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.72775, 4.8032284, -46.888935)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1196502896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.56731, 2.3346663, -69.3426)

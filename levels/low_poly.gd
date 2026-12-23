@@ -14,18 +14,30 @@ var current_train_speed: float = 0.0
 @onready var engine_progress: PathFollow3D = %EngineProgress
 @onready var gun_car_progress: PathFollow3D = %GunCarProgress
 
-
+var player_group: Array
+@export var spawn_marker: Node3D
 
 func _ready() -> void:
 	Global.level = self
 	Global.spawn_container = spawn_container
 	ProjectileHandler.spawn_container = spawn_container
-	
+	move_player_to_spawn.rpc()
 
 
 func _physics_process(delta: float) -> void:
 	move_train(delta)
 
+func get_player_nodes():
+	player_group = get_tree().get_nodes_in_group("Players")
+
+@rpc("any_peer","call_local")
+func move_player_to_spawn():
+	get_player_nodes()
+	var peer_call = multiplayer.get_remote_sender_id()
+	for i in player_group:
+		if i.name.contains(str(peer_call)):
+			i.global_position = spawn_marker.global_position
+			print("moved")
 
 #func spawn_target():
 	#if is_multiplayer_authority() and get_tree().get_node_count_in_group("Targets") < 10:

@@ -28,7 +28,7 @@ func change_level_scene(
 	transition_out: String = "Fade Out",
 	seconds: float = 1.0
 	) -> void:
-	
+	get_tree().paused = true
 	if transition:
 		transition_controller.transition(transition_out, seconds) # Transition out
 		await transition_controller.animation_player.animation_finished
@@ -41,6 +41,8 @@ func change_level_scene(
 			level.remove_child(current_level) # Keeps in memory, does not run
 	var new = load(new_scene).instantiate()
 	level.add_child(new)
+	if get_tree().paused:
+		get_tree().paused = false
 	current_level = new
 	if transition:
 		transition_controller.transition(transition_in, seconds) # Transition in
