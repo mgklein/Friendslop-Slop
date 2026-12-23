@@ -88,7 +88,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if immobile:
 		return
-	
+	#print(str(multiplayer.get_unique_id()) + " is in position " + str(global_position))
 	_update_components(delta)
 	
 	if Input.is_action_just_pressed("shoot"):
