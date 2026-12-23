@@ -25,7 +25,7 @@ func _ready():
 		return
 
 
-func _process(delta):
+func _physics_process(delta):
 	if spawn_container == null:
 		return
 	if spawn_container.get_child_count() == 0:
@@ -91,9 +91,19 @@ func spawn_projectile(pos, dir, force,proj_name,node_name):
 
 
 func move_projectiles(delta):
+	var space_state = Global.level.get_world_3d().direct_space_state
 	for i in spawn_container.get_children():
+		var bullet_pos = i.global_position
+		var next_pos = bullet_pos + i.transform.basis * Vector3(0,0, proj_speed * delta)
+		var query = PhysicsRayQueryParameters3D.create(bullet_pos, next_pos)
+		var result = space_state.intersect_ray(query)
+		if result.size() > 0:
+			print(result.get("collider"))
+			print(result)
+		#print(result)
 		i.position += i.transform.basis * Vector3(0,0, proj_speed * delta)
-		projectile_array.set(i.name,[i.global_position,i.global_transform.basis, projectile_array.get(i.name)[2]])
+		if projectile_array.get(i.name):
+			projectile_array.set(i.name,[i.global_position,i.global_transform.basis, projectile_array.get(i.name)[2]])
 	# This will be used to move all projectiles in the scene. They likely will not be physics objects anymore. I don't think there's any need. This will replace the functions in shoot ball function
 	# This function will also be called in a for loop under the process function
 
