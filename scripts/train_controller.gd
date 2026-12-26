@@ -14,6 +14,11 @@ func _ready() -> void:
 	update_train_direction.connect(_on_update_train_direction)
 	update_train_moving.connect(_on_update_train_moving)
 
+func reset_train():
+	if direction == 1:
+		_on_update_train_direction()
+	if moving != 0:
+		moving = 0
 
 func _on_update_train_direction():
 	direction *= -1
