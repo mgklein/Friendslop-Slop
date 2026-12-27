@@ -124,7 +124,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact") and looked_at_collision and looked_at_collision is Interactable:
 		var collider_parent = looked_at_collision.get_parent()
 		#var parent_have_health = collider_parent.has_method("take_damage")
-		looked_at_collision.interact()
+		if item_controller.current_item and item_controller.current_item.name == "Wrench":
+			looked_at_collision.interact()
 		if collider_parent.is_in_group("Players"):
 			collider_parent.revived.rpc()
 	
@@ -259,9 +260,11 @@ func _on_health_component_died():
 	print(str(multiplayer.get_unique_id()) + " is immobile")
 
 func _update_hand_markers(right,left):
-	var right_path = right.get_path()
-	var left_path = left.get_path()
-	right_hand_IK.set_target_node(0,right_path)
-	left_hand_IK.set_target_node(0,left_path)
-	right_hand_transform.set_reference_node(0,right_path)
-	left_hand_transform.set_reference_node(0,left_path)
+	if left:
+		var left_path = left.get_path()
+		left_hand_IK.set_target_node(0,left_path)
+		left_hand_transform.set_reference_node(0,left_path)
+	if right:
+		var right_path = right.get_path()
+		right_hand_IK.set_target_node(0,right_path)
+		right_hand_transform.set_reference_node(0,right_path)

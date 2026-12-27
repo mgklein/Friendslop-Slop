@@ -18,7 +18,7 @@ var current_item: Holdable
 var item1: Holdable
 var item2: Holdable
 
-var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:null, 3:preload("res://assets/weapons/gunemplacement/gunemplacement_mg_test.tres")}
+var item_dict : Dictionary[int, Holdable] = {1:preload("uid://dbdq1fum4tksn"), 2:preload("uid://bspi8crd7jig"), 3:preload("res://assets/weapons/gunemplacement/gunemplacement_mg_test.tres")}
 
 signal item_controller_play_animation_controller
 signal hand_markers
@@ -36,12 +36,13 @@ func _ready():
 		print("parent is player")
 		camera = %Camera3D
 	item1 = preload("uid://dbdq1fum4tksn") #AK resource
-	item2 = null
+	item2 = preload("uid://bspi8crd7jig") # Wrench
 	if not is_multiplayer_authority():
 		return
 	await get_tree().process_frame
 	if Global.game_controller.current_hud and Global.game_controller.current_hud is PlayerHUD:
 		Global.game_controller.current_hud.item_1_texture.texture = item1.icon
+		Global.game_controller.current_hud.item_2_texture.texture = item2.icon
 
 
 func _process(delta: float) -> void:
