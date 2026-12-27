@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://meacoml3awc1" path="res://assets/trains/test/trainengine-test.glb" id="1_pet8h"]
 [ext_resource type="Texture2D" uid="uid://dtw1h3iphlocm" path="res://assets/trains/test/trainengine-test_guntexture.png" id="2_bksyi"]
 [ext_resource type="Script" uid="uid://crbfpp0l3sl3x" path="res://scenes/trains/trainengine.gd" id="2_ct27g"]
+[ext_resource type="Script" uid="uid://4cgtpwqtds6o" path="res://scripts/interactable.gd" id="3_sgv55"]
 
 [sub_resource type="Animation" id="Animation_pet8h"]
 length = 0.001
@@ -214,9 +215,12 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xi0n3"]
 resource_name = "GunTexture"
-cull_mode = 2
 albedo_texture = ExtResource("2_bksyi")
 roughness = 0.5
+emission = Color(0.654902, 0.54509807, 0, 1)
+emission_energy_multiplier = 2.09
+ao_enabled = true
+grow_amount = 0.05
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_whtmo"]
@@ -257,27 +261,35 @@ shadow_mesh = SubResource("ArrayMesh_whtmo")
 height = 1.1812559
 radius = 0.10685708
 
-[node name="trainengine-test" unique_id=1845770554 groups=["Train"] instance=ExtResource("1_pet8h")]
+[node name="trainengine-test" unique_id=1845770554 node_paths=PackedStringArray("direction_lever_mesh", "direction_lever_collider", "engine_lever_mesh", "engine_lever_collider") groups=["Train"] instance=ExtResource("1_pet8h")]
 script = ExtResource("2_ct27g")
+direction_lever_mesh = NodePath("Trainbase/directionlever")
+direction_lever_collider = NodePath("Directionlever-cycolshape")
+engine_lever_mesh = NodePath("Trainbase/enginelever")
+engine_lever_collider = NodePath("Enginelever-cycolshape")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="0" unique_id=1127816861]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_ct27g")
 
-[node name="enginelever" parent="Trainbase" parent_id_path=PackedInt32Array(621625302) index="3" unique_id=157132744]
+[node name="enginelever" parent="Trainbase" parent_id_path=PackedInt32Array(1245998992) index="3" unique_id=641278113]
 unique_name_in_owner = true
 transform = Transform3D(0.08082094, 0, 0, 0, 0.5428794, 0.03312486, 0, -0.24393085, 0.07372091, -0.5227243, 0.7285651, -4.1685286)
 
-[node name="directionlever" type="MeshInstance3D" parent="Trainbase" parent_id_path=PackedInt32Array(621625302) index="4" unique_id=1636298679]
+[node name="directionlever" type="MeshInstance3D" parent="Trainbase" parent_id_path=PackedInt32Array(1245998992) index="4" unique_id=1636298679]
 unique_name_in_owner = true
 transform = Transform3D(0.08082094, 0, 0, 0, 0.5428794, 0.03312486, 0, -0.24393085, 0.07372091, 0.5538932, 0.7285651, -4.1685286)
 mesh = SubResource("ArrayMesh_plo7e")
 
-[node name="Enginelever-cycolshape" parent="." index="15" unique_id=2005894541]
+[node name="Enginelever-cycolshape" parent="." index="15" unique_id=1524285349 node_paths=PackedStringArray("interactable_mesh")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.8804599, 0.47412062, 0, -0.47412062, 0.8804599, -0.5200144, -0.8324126, -5.5901384)
+script = ExtResource("3_sgv55")
+interactable_mesh = NodePath("../Trainbase/enginelever")
 
-[node name="Directionlever-cycolshape" type="CollisionShape3D" parent="." index="16" unique_id=2073420184]
+[node name="Directionlever-cycolshape" type="CollisionShape3D" parent="." index="16" unique_id=2073420184 node_paths=PackedStringArray("interactable_mesh")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.91215074, 0.40985474, 0, -0.40985474, 0.91215074, 0.5642879, -0.832, -5.6)
 shape = SubResource("CylinderShape3D_17sv6")
+script = ExtResource("3_sgv55")
+interactable_mesh = NodePath("../Trainbase/directionlever")

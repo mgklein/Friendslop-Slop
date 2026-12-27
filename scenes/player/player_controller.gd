@@ -49,7 +49,7 @@ var state_downed : bool = false
 signal shoot_weapon
 
 var immobile := false
-
+var looked_at_collision: Node = null # to store collider currently being looked at
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
@@ -91,6 +91,27 @@ func _process(delta: float) -> void:
 	#print(str(multiplayer.get_unique_id()) + " is in position " + str(global_position))
 	_update_components(delta)
 	
+	var new_collision: Node = null
+	var new_collision_parent: Node = null
+	if interaction_raycast.is_colliding():
+		var collider = interaction_raycast.get_collider()
+		if collider is CollisionObject3D:
+			var shape_index = interaction_raycast.get_collider_shape()
+			var shape_owner_id = collider.shape_find_owner(shape_index)
+			new_collision = collider.shape_owner_get_owner(shape_owner_id)
+			new_collision_parent = new_collision.get_parent()
+
+	if new_collision != looked_at_collision:
+		if looked_at_collision and looked_at_collision is Interactable:
+			looked_at_collision.hide_highlight()
+		
+		#if new_collision is Interactable:
+		looked_at_collision = new_collision
+		
+		if looked_at_collision and looked_at_collision is Interactable:
+			looked_at_collision.show_highlight()
+	
+	
 	if Input.is_action_just_pressed("shoot"):
 		shoot_weapon.emit()
 		var players = get_tree().get_nodes_in_group("Players")
@@ -100,19 +121,17 @@ func _process(delta: float) -> void:
 				print("Camera rot:",players[i].camera_controller.global_rotation_degrees)
 				print("Head rot:",players[i].camera_controller.get_node("Head").global_rotation_degrees)
 	
-	if Input.is_action_just_pressed("interact") and interaction_raycast.is_colliding():
-		var collider = interaction_raycast.get_collider()
-		var shape_index = interaction_raycast.get_collider_shape()
-		var shape_owner_id = collider.shape_find_owner(shape_index)
-		var collision_shape_node = collider.shape_owner_get_owner(shape_owner_id)
-		var collider_parent = collision_shape_node.get_parent()
-		var parent_have_health = collider_parent.has_method("take_damage")
-		if collision_shape_node.name == "Enginelever-cycolshape":
-			rpc("sync_train_moving")
-		elif collision_shape_node.name == "Directionlever-cycolshape":
-			rpc("sync_train_direction")
-		elif collider_parent.is_in_group("Players"):
+	if Input.is_action_just_pressed("interact") and looked_at_collision and looked_at_collision is Interactable:
+		var collider_parent = looked_at_collision.get_parent()
+		#var parent_have_health = collider_parent.has_method("take_damage")
+		looked_at_collision.interact()
+		if collider_parent.is_in_group("Players"):
 			collider_parent.revived.rpc()
+	
+	if Input.is_action_just_pressed("interact") and new_collision_parent.is_in_group("Players"):
+		new_collision_parent.revived.rpc()
+		#var parent_have_health = collider_parent.has_method("take_damage")
+
 
 
 func _physics_process(delta: float) -> void:
