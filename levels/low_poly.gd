@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@export var train_speed: float = 25.0
+@export var train_speed: float = 15.0
 @export var acceleration: float = 2.0
 @export var deceleration: float = 3.0
 
@@ -22,6 +22,7 @@ func _ready() -> void:
 	Global.spawn_container = spawn_container
 	ProjectileHandler.spawn_container = spawn_container
 	move_player_to_spawn.rpc()
+	TrainController.reset_train()
 
 
 func _physics_process(delta: float) -> void:
@@ -62,5 +63,6 @@ func move_train(delta: float):
 
 func _on_endoftrack_body_entered(body):
 	if body.is_in_group("Train"):
+		Global.update_scores()
 		Global.game_controller.change_level_scene("uid://c7s6osegd8hbj")
 	pass # Replace with function body.
