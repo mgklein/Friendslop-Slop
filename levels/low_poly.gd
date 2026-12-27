@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@export var train_speed: float = 25.0
+@export var train_speed: float = 15.0
 @export var acceleration: float = 2.0
 @export var deceleration: float = 3.0
 
