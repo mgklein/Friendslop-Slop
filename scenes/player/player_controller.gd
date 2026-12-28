@@ -65,6 +65,7 @@ func _ready() -> void:
 	_bind_components()
 	#await get_tree().process_frame
 	get_component(HealthComponent).died.connect(_on_health_component_died)
+	get_component(HealthComponent).health_changed.connect(_update_health_hud)
 	shoot_weapon.connect(item_controller.get_component(WeaponComponent)._on_player_shoot_weapon)
 	item_controller.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
 	item_controller.hand_markers.connect(_update_hand_markers)
@@ -248,7 +249,9 @@ func revived():
 	if immobile:
 		get_component(HealthComponent).heal(10)
 		immobile = false
-		print(str(multiplayer.get_unique_id()) + " is no longer immobile")
+		if is_multiplayer_authority():
+			Global.game_controller.current_hud.revive_text_visible()
+
 
 func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed,weapon_name): #From weapon child node, this is sent to the projectilehandler singleton
 	ProjectileHandler.shoot_ball.rpc_id(1,projectile_position,projectile_rotation, projectile_speed,weapon_name)
@@ -256,7 +259,9 @@ func _on_weapon_projectile_info(projectile_position,projectile_rotation,projecti
 
 func _on_health_component_died():
 	immobile = true
-	print(str(multiplayer.get_unique_id()) + " is immobile")
+	if is_multiplayer_authority():
+		Global.game_controller.current_hud.revive_text_visible()
+
 
 func _update_hand_markers(right,left):
 	var right_path = right.get_path()
@@ -265,3 +270,7 @@ func _update_hand_markers(right,left):
 	left_hand_IK.set_target_node(0,left_path)
 	right_hand_transform.set_reference_node(0,right_path)
 	left_hand_transform.set_reference_node(0,left_path)
+
+func _update_health_hud(current_health,max_health):
+	if is_multiplayer_authority():
+		Global.game_controller.current_hud.update_health(current_health)
