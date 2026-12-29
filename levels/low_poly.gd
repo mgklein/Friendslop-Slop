@@ -16,6 +16,8 @@ var current_train_speed: float = 0.0
 
 var player_group: Array
 @export var spawn_marker: Node3D
+@export var mission_marker: Marker3D
+@export var mission_object: PackedScene
 
 func _ready() -> void:
 	Global.level = self
@@ -23,6 +25,7 @@ func _ready() -> void:
 	ProjectileHandler.spawn_container = spawn_container
 	move_player_to_spawn.rpc()
 	TrainController.reset_train()
+	spawn_mission_object()
 
 
 func _physics_process(delta: float) -> void:
@@ -66,3 +69,10 @@ func _on_endoftrack_body_entered(body):
 		Global.update_scores()
 		Global.game_controller.change_level_scene("uid://c7s6osegd8hbj")
 	pass # Replace with function body.
+
+func spawn_mission_object():
+	if !mission_marker or !mission_object or !Global.current_mission:
+		return
+	var spawned_mission = mission_object.instantiate()
+	add_child(spawned_mission)
+	spawned_mission.global_position = mission_marker.global_position

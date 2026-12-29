@@ -11,6 +11,11 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="LabelSettings" id="LabelSettings_u16pa"]
+font_color = Color(1, 0, 0, 1)
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
 [node name="PlayerHud" type="Control" unique_id=611208592]
 layout_mode = 3
 anchors_preset = 15
@@ -102,3 +107,65 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "2"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1350701023]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 61.0
+grow_vertical = 0
+
+[node name="HealthLabel" type="Label" parent="HBoxContainer2" unique_id=134158713]
+layout_mode = 2
+text = "Health:"
+
+[node name="HealthInt" type="Label" parent="HBoxContainer2" unique_id=1735517388]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="." unique_id=737976314]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="ScoreLabel" type="Label" parent="HBoxContainer3" unique_id=238301303]
+layout_mode = 2
+text = "Score:"
+
+[node name="ScoreInt" type="Label" parent="HBoxContainer3" unique_id=1711710005]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Container" type="Control" parent="." unique_id=383999273]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ReviveText" type="Label" parent="Container" unique_id=1127675860]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -24.5
+offset_right = 50.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "DOWNED
+NEED REVIVE"
+label_settings = SubResource("LabelSettings_u16pa")
+horizontal_alignment = 1

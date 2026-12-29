@@ -65,6 +65,7 @@ func _ready() -> void:
 	_bind_components()
 	#await get_tree().process_frame
 	get_component(HealthComponent).died.connect(_on_health_component_died)
+	get_component(HealthComponent).health_changed.connect(_update_health_hud)
 	shoot_weapon.connect(item_controller.get_component(WeaponComponent)._on_player_shoot_weapon)
 	item_controller.get_component(WeaponComponent).projectile_info.connect(_on_weapon_projectile_info)
 	item_controller.hand_markers.connect(_update_hand_markers)
@@ -93,6 +94,7 @@ func _process(delta: float) -> void:
 	
 	var new_collision: Node = null
 	var new_collision_parent: Node = null
+	var interactor: Node = null
 	if interaction_raycast.is_colliding():
 		var collider = interaction_raycast.get_collider()
 		if collider is CollisionObject3D:
@@ -100,6 +102,8 @@ func _process(delta: float) -> void:
 			var shape_owner_id = collider.shape_find_owner(shape_index)
 			new_collision = collider.shape_owner_get_owner(shape_owner_id)
 			new_collision_parent = new_collision.get_parent()
+		else:
+			interactor = interaction_raycast.get_collider()
 
 	if new_collision != looked_at_collision:
 		if looked_at_collision and looked_at_collision is Interactable:
@@ -110,7 +114,6 @@ func _process(delta: float) -> void:
 		
 		if looked_at_collision and looked_at_collision is Interactable:
 			looked_at_collision.show_highlight()
-	
 	
 	if Input.is_action_just_pressed("shoot"):
 		shoot_weapon.emit()
@@ -129,9 +132,18 @@ func _process(delta: float) -> void:
 		if collider_parent.is_in_group("Players"):
 			collider_parent.revived.rpc()
 	
-	if Input.is_action_just_pressed("interact") and new_collision_parent.is_in_group("Players"):
+	if Input.is_action_just_pressed("interact") and looked_at_collision and new_collision_parent.is_in_group("Players"):
 		new_collision_parent.revived.rpc()
 		#var parent_have_health = collider_parent.has_method("take_damage")
+	if Input.is_action_just_pressed("interact") and interactor:
+		print(interactor.name)
+		if interactor.name.contains("Selector"):
+			Global.update_mission(interactor.name)
+	elif Input.is_action_just_pressed("interact") and looked_at_collision:
+		var parent = looked_at_collision.get_parent().get_parent()
+		if parent.name.contains("MissionCube"):
+			parent.interact()
+			print(looked_at_collision.get_parent().get_parent().name)
 
 
 
@@ -249,7 +261,9 @@ func revived():
 	if immobile:
 		get_component(HealthComponent).heal(10)
 		immobile = false
-		print(str(multiplayer.get_unique_id()) + " is no longer immobile")
+		if is_multiplayer_authority():
+			Global.game_controller.current_hud.revive_text_visible()
+
 
 func _on_weapon_projectile_info(projectile_position,projectile_rotation,projectile_speed,weapon_name): #From weapon child node, this is sent to the projectilehandler singleton
 	ProjectileHandler.shoot_ball.rpc_id(1,projectile_position,projectile_rotation, projectile_speed,weapon_name)
@@ -257,7 +271,9 @@ func _on_weapon_projectile_info(projectile_position,projectile_rotation,projecti
 
 func _on_health_component_died():
 	immobile = true
-	print(str(multiplayer.get_unique_id()) + " is immobile")
+	if is_multiplayer_authority():
+		Global.game_controller.current_hud.revive_text_visible()
+
 
 func _update_hand_markers(right,left):
 	if left:
@@ -268,3 +284,8 @@ func _update_hand_markers(right,left):
 		var right_path = right.get_path()
 		right_hand_IK.set_target_node(0,right_path)
 		right_hand_transform.set_reference_node(0,right_path)
+
+
+func _update_health_hud(current_health,max_health):
+	if is_multiplayer_authority():
+		Global.game_controller.current_hud.update_health(current_health)

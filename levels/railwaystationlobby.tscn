@@ -1,53 +1,145 @@
 [gd_scene format=3 uid="uid://c7s6osegd8hbj"]
 
 [ext_resource type="Script" uid="uid://c8paiema5r254" path="res://levels/railwaystationlobby.gd" id="1_fnkhy"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pryxd"]
-albedo_color = Color(0, 0, 0, 1)
+[ext_resource type="Script" uid="uid://cr1iasmkwqxiv" path="res://levels/transport_selector.gd" id="2_mqnel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnkhy"]
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_mqnel"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pmg28"]
+size = Vector3(2.5548096, 1, 1.5065918)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pryxd"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_koov4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0ymva"]
+albedo_color = Color(0.4869541, 0.31275666, 0.12453859, 1)
+metallic_specular = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_mqnel"]
+material = SubResource("StandardMaterial3D_0ymva")
+size = Vector3(0.7475586, 1.8444824, 2.9385986)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mqnel"]
 
 [node name="Railwaystationlobby" type="Node3D" unique_id=1140961570]
 script = ExtResource("1_fnkhy")
 
-[node name="Floor" type="CSGBox3D" parent="." unique_id=1856093288]
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1910066344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4279785, 2.2145505, 0)
+
+[node name="CSGCylinder3D" type="CSGBox3D" parent="." unique_id=126014312]
+transform = Transform3D(0.0030480474, -0.99999547, 0, 0.99999547, 0.0030480474, 0, 0, 0, 1, 7.943714, 1.1640785, 0.033203125)
+collision_layer = 7
+size = Vector3(2.4023438, 1, 1.5175781)
+material = SubResource("StandardMaterial3D_fnkhy")
+
+[node name="Area3D" type="Area3D" parent="CSGCylinder3D" unique_id=1317764037]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCylinder3D/Area3D" unique_id=1363165081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07073963, 1.1444092e-05, -0.0018310547)
+shape = SubResource("BoxShape3D_pmg28")
+
+[node name="Label3D" type="Label3D" parent="CSGCylinder3D" unique_id=73302475]
+transform = Transform3D(-4.3711385e-08, 1, 0, 4.3711374e-08, 0, 0.99999994, 0.99999994, 4.371139e-08, -4.3711385e-08, 1.4875342, 0.38604212, 0)
+text = "Door to Gunnie world 
+(Active Mission)"
+
+[node name="RoomGeometry" type="Node3D" parent="." unique_id=786529453]
+
+[node name="Floor" type="CSGBox3D" parent="RoomGeometry" unique_id=1856093288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76327515, -0.27075195, 0)
 use_collision = true
 collision_layer = 7
 size = Vector3(50, 0.458, 50)
 material = SubResource("StandardMaterial3D_pryxd")
 
-[node name="Marker3D" type="Marker3D" parent="." unique_id=1910066344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2145505, 0)
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=1090108199]
-transform = Transform3D(0.0030480474, -0.99999547, 0, 0.99999547, 0.0030480474, 0, 0, 0, 1, 13.724289, 1.8652472, 0)
-collision_layer = 7
-material = SubResource("StandardMaterial3D_fnkhy")
-
-[node name="Area3D" type="Area3D" parent="CSGCylinder3D" unique_id=1317764037]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGCylinder3D/Area3D" unique_id=1363165081]
-shape = SubResource("CylinderShape3D_mqnel")
-
-[node name="Label3D" type="Label3D" parent="CSGCylinder3D" unique_id=73302475]
-transform = Transform3D(-4.3711385e-08, 1, 0, 4.3711385e-08, 1.9106855e-15, 0.99999994, 0.99999994, 4.371139e-08, -4.3711385e-08, -0.69031966, 0.9933424, 0)
-text = "Hit this to move to Gunnie world"
-
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=117570358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5510287, 0.5541258, 0)
+[node name="Ceiling" type="CSGBox3D" parent="RoomGeometry" unique_id=1620445810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76327515, 13.603334, 0)
 use_collision = true
 collision_layer = 7
-size = Vector3(0.15429688, 1, 1)
+size = Vector3(50, 0.458, 50)
+material = SubResource("StandardMaterial3D_koov4")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=810046047]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.571073, 0.5541258, 0)
+[node name="Wall" type="CSGBox3D" parent="RoomGeometry" unique_id=1653779400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.369089, 7.7402363, 0)
 use_collision = true
 collision_layer = 7
-size = Vector3(0.15429688, 1, 1)
+size = Vector3(5.352417, 16.479977, 50)
+material = SubResource("StandardMaterial3D_pryxd")
+
+[node name="Wall3" type="CSGBox3D" parent="RoomGeometry" unique_id=464253880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.548227, 7.7402363, 0)
+use_collision = true
+collision_layer = 7
+size = Vector3(5.352417, 16.479977, 50)
+material = SubResource("StandardMaterial3D_pryxd")
+
+[node name="Wall2" type="CSGBox3D" parent="RoomGeometry" unique_id=45365714]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -2.021656, 7.7402363, -14.152005)
+use_collision = true
+collision_layer = 7
+size = Vector3(5.352417, 16.479977, 50)
+material = SubResource("StandardMaterial3D_pryxd")
+
+[node name="Wall4" type="CSGBox3D" parent="RoomGeometry" unique_id=368136043]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -2.021656, 7.7402363, 14.356228)
+use_collision = true
+collision_layer = 7
+size = Vector3(5.352417, 16.479977, 50)
+material = SubResource("StandardMaterial3D_pryxd")
+
+[node name="MissionBoard" type="MeshInstance3D" parent="." unique_id=1126624152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.752059, 1.2536072, 5.3014555)
+mesh = SubResource("BoxMesh_mqnel")
+
+[node name="Label3D" type="Label3D" parent="MissionBoard" unique_id=671642575]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.23114681, 1.1188525, 0)
+text = "Mission Board
+"
+
+[node name="TransportSelector" type="CSGBox3D" parent="MissionBoard" unique_id=1592374885]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45996094, 0.098199844, -0.72128344)
+layers = 7
+use_collision = true
+collision_layer = 7
+size = Vector3(0.080078125, 0.49853516, 0.4243164)
+material = SubResource("StandardMaterial3D_mqnel")
+script = ExtResource("2_mqnel")
+
+[node name="Label3D" type="Label3D" parent="MissionBoard/TransportSelector" unique_id=428295834]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.008448124, 0.3377987, 0)
+text = "Transport"
+font_size = 17
+
+[node name="SandDSelector" type="CSGBox3D" parent="MissionBoard" unique_id=1078835337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45996094, 0.1116128, -0.0049037933)
+use_collision = true
+collision_layer = 7
+size = Vector3(0.080078125, 0.49853516, 0.4243164)
+
+[node name="Label3D" type="Label3D" parent="MissionBoard/SandDSelector" unique_id=477331603]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.023646832, 0.41704905, 0)
+text = "Search
+And
+Destroy"
+font_size = 17
+
+[node name="RetrieveSelector" type="CSGBox3D" parent="MissionBoard" unique_id=2011649892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45996094, 0.10558915, 0.74542856)
+use_collision = true
+collision_layer = 7
+size = Vector3(0.080078125, 0.49853516, 0.4243164)
+
+[node name="Label3D" type="Label3D" parent="MissionBoard/RetrieveSelector" unique_id=176026097]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0.43279254, 0)
+text = "Retrieve
+The
+Box"
+font_size = 17
 
 [connection signal="area_entered" from="CSGCylinder3D/Area3D" to="." method="_on_area_3d_area_entered"]
 [connection signal="body_entered" from="CSGCylinder3D/Area3D" to="." method="_on_area_3d_area_entered"]
