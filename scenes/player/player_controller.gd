@@ -94,6 +94,7 @@ func _process(delta: float) -> void:
 	
 	var new_collision: Node = null
 	var new_collision_parent: Node = null
+	var interactor: Node = null
 	if interaction_raycast.is_colliding():
 		var collider = interaction_raycast.get_collider()
 		if collider is CollisionObject3D:
@@ -101,6 +102,8 @@ func _process(delta: float) -> void:
 			var shape_owner_id = collider.shape_find_owner(shape_index)
 			new_collision = collider.shape_owner_get_owner(shape_owner_id)
 			new_collision_parent = new_collision.get_parent()
+		else:
+			interactor = interaction_raycast.get_collider()
 
 	if new_collision != looked_at_collision:
 		if looked_at_collision and looked_at_collision is Interactable:
@@ -111,7 +114,6 @@ func _process(delta: float) -> void:
 		
 		if looked_at_collision and looked_at_collision is Interactable:
 			looked_at_collision.show_highlight()
-	
 	
 	if Input.is_action_just_pressed("shoot"):
 		shoot_weapon.emit()
@@ -126,12 +128,22 @@ func _process(delta: float) -> void:
 		var collider_parent = looked_at_collision.get_parent()
 		#var parent_have_health = collider_parent.has_method("take_damage")
 		looked_at_collision.interact()
+		print(looked_at_collision)
 		if collider_parent.is_in_group("Players"):
 			collider_parent.revived.rpc()
 	
-	if Input.is_action_just_pressed("interact") and new_collision_parent.is_in_group("Players"):
+	if Input.is_action_just_pressed("interact") and looked_at_collision and new_collision_parent.is_in_group("Players"):
 		new_collision_parent.revived.rpc()
 		#var parent_have_health = collider_parent.has_method("take_damage")
+	if Input.is_action_just_pressed("interact") and interactor:
+		print(interactor.name)
+		if interactor.name.contains("Selector"):
+			Global.update_mission(interactor.name)
+	elif Input.is_action_just_pressed("interact") and looked_at_collision:
+		var parent = looked_at_collision.get_parent().get_parent()
+		if parent.name.contains("MissionCube"):
+			parent.interact()
+			print(looked_at_collision.get_parent().get_parent().name)
 
 
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://t4an6ynhkdye" path="res://levels/low_poly.gd" id="1_xba75"]
 [ext_resource type="Script" uid="uid://dxq4p56omxx80" path="res://addons/lowpolyterrain/LowPolyTerrainManager.gd" id="2_2f074"]
+[ext_resource type="PackedScene" uid="uid://cvamgxsxkhbbj" path="res://scenes/props/mission_cube.tscn" id="2_hv85l"]
 [ext_resource type="Shader" uid="uid://cl65drnmf1l2e" path="res://addons/lowpolyterrain/shader/terrain_and_cliff.gdshader" id="3_hv85l"]
 [ext_resource type="Texture2D" uid="uid://dhrhvk418ypfb" path="res://assets/textures/grass_texture.jpg" id="4_emjyo"]
 [ext_resource type="Shader" uid="uid://uwt87eq326hs" path="res://addons/lowpolyterrain/shader/water.gdshader" id="5_xh37a"]
@@ -5273,9 +5274,11 @@ geometry_source_group_name = &"Wall"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2f074"]
 
-[node name="LowPolyWorld" type="Node3D" unique_id=1727322347 node_paths=PackedStringArray("spawn_marker")]
+[node name="LowPolyWorld" type="Node3D" unique_id=1727322347 node_paths=PackedStringArray("spawn_marker", "mission_marker")]
 script = ExtResource("1_xba75")
 spawn_marker = NodePath("Marker3D")
+mission_marker = NodePath("MissionMarker")
+mission_object = ExtResource("2_hv85l")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1930717425]
 environment = SubResource("Environment_riqys")
@@ -19274,5 +19277,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.117134, 3.8700166, 109.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="EndofTrack/Area3D" unique_id=503243697]
 shape = SubResource("BoxShape3D_2f074")
+
+[node name="MissionMarker" type="Marker3D" parent="." unique_id=918051743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -134.2167, 2.583585, -61.690445)
 
 [connection signal="body_entered" from="EndofTrack/Area3D" to="." method="_on_endoftrack_body_entered"]

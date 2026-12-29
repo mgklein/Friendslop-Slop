@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cvamgxsxkhbbj"]
+
+[ext_resource type="Script" uid="uid://daxrq1e4x4fbv" path="res://scenes/props/mission_retrieve.gd" id="1_xa5rw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnyl2"]
+albedo_color = Color(0.5422612, 0.15124837, 0.80832815, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pnyl2"]
+material = SubResource("StandardMaterial3D_pnyl2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pnyl2"]
+
+[node name="MissionCube" type="Node3D" unique_id=850298466]
+script = ExtResource("1_xa5rw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2137224775]
+mesh = SubResource("BoxMesh_pnyl2")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1337893336]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1975849290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015136719, 0, 0)
+shape = SubResource("BoxShape3D_pnyl2")

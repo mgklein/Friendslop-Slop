@@ -28,6 +28,7 @@ func change_level_scene(
 	transition_out: String = "Fade Out",
 	seconds: float = 1.0
 	) -> void:
+	print(current_level)
 	get_tree().paused = true
 	if transition:
 		transition_controller.transition(transition_out, seconds) # Transition out

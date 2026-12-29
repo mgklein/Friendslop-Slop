@@ -6,8 +6,11 @@ var username := ""
 var game_controller: GameController
 var level: Node3D
 var spawn_container: Node3D
-var spawn_location: Vector3 = Vector3(-130, 10.0, -65)
+var spawn_location: Vector3 = Vector3(-1300, -100.0, -650)
 var player_scores: Dictionary
+var current_mission: String
+var mission_status: bool
+
 
 const BALL = preload("uid://dlsk78b4aki17")
 
@@ -18,6 +21,15 @@ func update_scores():
 		player_scores.get_or_add(i.name, 0)
 		player_scores.set(i.name,player_scores.get(i.name) + 1)
 	print("player scores are " + str(player_scores))
+
+func update_mission(mission_name):
+	current_mission = mission_name
+	update_mission_status(false)
+
+func update_mission_status(status:bool):
+	mission_status = status
+	if status:
+		print("Mission complete!")
 
 #@rpc("any_peer", "call_local")
 #func update_held_item(item: Holdable):
