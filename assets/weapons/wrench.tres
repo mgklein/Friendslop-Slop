@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Holdable" format=3 uid="uid://bspi8crd7jig"]
+
+[ext_resource type="Texture2D" uid="uid://c3irle02sig1i" path="res://assets/textures/wrench icon.png" id="1_b1sfo"]
+[ext_resource type="Script" uid="uid://d3gcy6kb4w4ao" path="res://scripts/holdable.gd" id="1_eemhf"]
+[ext_resource type="PackedScene" uid="uid://ip8uy73qd4yv" path="res://scenes/weapons/wrench.tscn" id="1_nhxqa"]
+
+[resource]
+script = ExtResource("1_eemhf")
+name = &"Wrench"
+position = Vector3(0, 0, 0.3)
+rotation = Vector3(45, 0, 0)
+mesh = ExtResource("1_nhxqa")
+icon = ExtResource("1_b1sfo")
+metadata/_custom_type_script = "uid://d3gcy6kb4w4ao"
