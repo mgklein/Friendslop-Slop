@@ -46,4 +46,5 @@ func move_player_to_spawn():
 
 
 func _on_area_3d_area_entered(area):
-	Global.game_controller.change_level_scene("uid://bt4yddrj6enen")
+	if area.is_in_group("Players"):
+		Global.game_controller.change_level_scene("uid://bt4yddrj6enen")
