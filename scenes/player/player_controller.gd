@@ -108,12 +108,17 @@ func _process(delta: float) -> void:
 	if new_collision != looked_at_collision:
 		if looked_at_collision and looked_at_collision is Interactable:
 			looked_at_collision.hide_highlight()
+			if Global.game_controller.current_hud.interactable_label:
+				Global.game_controller.current_hud.interactable_label.hide()
 		
 		#if new_collision is Interactable:
 		looked_at_collision = new_collision
 		
 		if looked_at_collision and looked_at_collision is Interactable:
 			looked_at_collision.show_highlight()
+			if Global.game_controller.current_hud.interactable_label:
+				Global.game_controller.current_hud.interactable_label.text = "Press E: " + looked_at_collision.name
+				Global.game_controller.current_hud.interactable_label.show()
 	
 	if Input.is_action_just_pressed("shoot"):
 		shoot_weapon.emit()

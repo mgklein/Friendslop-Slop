@@ -10,6 +10,8 @@ extends Control
 @onready var health_int: Label = %HealthInt
 @onready var score_int: Label = %ScoreInt
 @onready var revive_text: Label = $Container/ReviveText
+@onready var interactable_label: Label = %InteractableLabel
+
 var revive_status = 1 # positive is alive, negative means revive text should show
 
 var ACTIVE_BORDER := preload("uid://biq53sukhx62x")
@@ -18,6 +20,7 @@ var INACTIVE_BORDER := preload("uid://bm0ybhaadnejs")
 
 func _ready() -> void:
 	hit_marker.hide()
+	interactable_label.hide()
 	health_int.text = "100"
 	revive_text.hide()
 

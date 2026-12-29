@@ -82,7 +82,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Directionlever-cycolshape:position")
+tracks/6/path = NodePath("Direction Lever:position")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -94,7 +94,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Directionlever-cycolshape:rotation")
+tracks/7/path = NodePath("Direction Lever:rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -133,7 +133,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Directionlever-cycolshape:position")
+tracks/2/path = NodePath("Direction Lever:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -145,7 +145,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Directionlever-cycolshape:rotation")
+tracks/3/path = NodePath("Direction Lever:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -264,7 +264,7 @@ radius = 0.10685708
 [node name="trainengine-test" unique_id=1845770554 node_paths=PackedStringArray("direction_lever_mesh", "direction_lever_collider", "engine_lever_mesh", "engine_lever_collider") groups=["Train"] instance=ExtResource("1_pet8h")]
 script = ExtResource("2_ct27g")
 direction_lever_mesh = NodePath("Trainbase/directionlever")
-direction_lever_collider = NodePath("Directionlever-cycolshape")
+direction_lever_collider = NodePath("Direction Lever")
 engine_lever_mesh = NodePath("Trainbase/enginelever")
 engine_lever_collider = NodePath("Enginelever-cycolshape")
 
@@ -287,7 +287,7 @@ transform = Transform3D(1, 0, 0, 0, 0.8804599, 0.47412062, 0, -0.47412062, 0.880
 script = ExtResource("3_sgv55")
 interactable_mesh = NodePath("../Trainbase/enginelever")
 
-[node name="Directionlever-cycolshape" type="CollisionShape3D" parent="." index="16" unique_id=2073420184 node_paths=PackedStringArray("interactable_mesh")]
+[node name="Direction Lever" type="CollisionShape3D" parent="." index="16" unique_id=2073420184 node_paths=PackedStringArray("interactable_mesh")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.91215074, 0.40985474, 0, -0.40985474, 0.91215074, 0.5642879, -0.832, -5.6)
 shape = SubResource("CylinderShape3D_17sv6")
